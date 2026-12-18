@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" __gcrremoteframetoken="e76f95a00615cd128c90b3194d4c3e89"><head><script data-bard-client-injected="true">
+<html lang="zh-Hant" __gcrremoteframetoken="510ad546595f1144a8346adce79b4469"><head><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -789,6 +789,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
+    @keyframes breatheMon {
+      0%, 100% { transform: scaleY(1) scaleX(1) translateY(0px); }
+      50% { transform: scaleY(1.045) scaleX(0.975) translateY(-2px); }
+    }
+    @keyframes breatheMonEnemy {
+      0%, 100% { transform: scaleX(-1) scaleY(1) translateY(0px); }
+      50% { transform: scaleX(-0.975) scaleY(1.045) translateY(-2px); }
+    }
+    .anim-breathe-p {
+      transform-origin: bottom center;
+      animation: breatheMon 2.4s ease-in-out infinite;
+    }
+    .anim-breathe-e {
+      transform-origin: bottom center;
+      animation: breatheMonEnemy 2.7s ease-in-out infinite;
+    }
     @keyframes hitFlash {
       0%, 100% { filter: brightness(1); transform: translateX(0); }
       20% { filter: brightness(2.5) saturate(0.2); transform: translateX(-8px); }
@@ -797,26 +813,30 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       80% { filter: brightness(1.3); transform: translateX(4px); }
     }
     @keyframes attackLungePlayer {
-      0% { transform: translate(0, 0) scale(1); }
-      40% { transform: translate(26px, -14px) scale(1.08); }
-      100% { transform: translate(0, 0) scale(1); }
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      22% { transform: translate(-14px, 8px) scale(0.92) rotate(-6deg); }
+      52% { transform: translate(92px, -42px) scale(1.18) rotate(8deg); }
+      72% { transform: translate(74px, -32px) scale(1.12) rotate(4deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
     }
     @keyframes attackLungeEnemy {
-      0% { transform: translate(0, 0) scale(1); }
-      40% { transform: translate(-26px, 14px) scale(1.08); }
-      100% { transform: translate(0, 0) scale(1); }
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      22% { transform: translate(14px, -8px) scale(0.92) rotate(6deg); }
+      52% { transform: translate(-92px, 42px) scale(1.18) rotate(-8deg); }
+      72% { transform: translate(-74px, 32px) scale(1.12) rotate(-4deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
     }
     @keyframes attackSpecPlayer {
-      0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
-      35% { transform: translate(-12px, 6px) scale(0.92); filter: brightness(1.45); }
-      65% { transform: translate(8px, -6px) scale(1.16); filter: brightness(1.8); }
-      100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
+      28% { transform: translate(-20px, 10px) scale(0.88) rotate(-8deg); filter: brightness(1.65) drop-shadow(0 0 18px rgba(255,255,255,0.9)); }
+      62% { transform: translate(26px, -14px) scale(1.22) rotate(6deg); filter: brightness(2.0) drop-shadow(0 0 28px rgba(56,189,248,0.95)); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
     }
     @keyframes attackSpecEnemy {
-      0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
-      35% { transform: translate(12px, -6px) scale(0.92); filter: brightness(1.45); }
-      65% { transform: translate(-8px, 6px) scale(1.16); filter: brightness(1.8); }
-      100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
+      28% { transform: translate(20px, -10px) scale(0.88) rotate(8deg); filter: brightness(1.65) drop-shadow(0 0 18px rgba(255,255,255,0.9)); }
+      62% { transform: translate(-26px, 14px) scale(1.22) rotate(-6deg); filter: brightness(2.0) drop-shadow(0 0 28px rgba(244,63,94,0.95)); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: brightness(1); }
     }
     @keyframes attackStatusPulse {
       0% { transform: translateY(0) scale(1); filter: brightness(1); }
@@ -847,36 +867,198 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
     @keyframes cutinPop {
       0% { opacity: 0; transform: scale(0.75) translateY(10px); }
-      18% { opacity: 1; transform: scale(1.04) translateY(0); }
-      82% { opacity: 1; transform: scale(1) translateY(0); }
-      100% { opacity: 0; transform: scale(0.95) translateY(-10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .anim-float { animation: floatMon 2.8s ease-in-out infinite; }
-    .anim-hit { animation: hitFlash 0.42s ease-out; }
-    .anim-lunge-p { animation: attackLungePlayer 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-lunge-e { animation: attackLungeEnemy 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-spec-p { animation: attackSpecPlayer 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-spec-e { animation: attackSpecEnemy 0.46s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-status { animation: attackStatusPulse 0.55s ease-in-out; }
-    .anim-prio-p { animation: attackPriorityPlayer 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
-    .anim-prio-e { animation: attackPriorityEnemy 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
-    .anim-shake { animation: stageShake 0.42s ease-in-out; }
-    .anim-cutin { animation: cutinPop 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
+    .anim-hit { animation: hitFlash 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .anim-lunge-p { animation: attackLungePlayer 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-lunge-e { animation: attackLungeEnemy 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-spec-p { animation: attackSpecPlayer 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-spec-e { animation: attackSpecEnemy 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-status { animation: attackStatusPulse 0.6s ease-in-out both; }
+    .anim-prio-p { animation: attackPriorityPlayer 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-prio-e { animation: attackPriorityEnemy 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-shake { animation: stageShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .anim-cutin { animation: cutinPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes chargeGlow {
+      0% { filter: brightness(1) drop-shadow(0 0 0px rgba(255,255,255,0)); transform: scale(1); }
+      50% { filter: brightness(1.7) drop-shadow(0 0 22px rgba(255,255,255,0.95)) drop-shadow(0 0 38px rgba(56,189,248,0.85)); transform: scale(1.12); }
+      100% { filter: brightness(1.2) drop-shadow(0 0 12px rgba(255,255,255,0.6)); transform: scale(1.04); }
+    }
+    .anim-charge { animation: chargeGlow 0.55s ease-in-out both; }
+    @keyframes megaAuraPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.9)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.85)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.55));
+      }
+      50% {
+        filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 30px rgba(236, 72, 153, 0.9)) drop-shadow(0 0 44px rgba(34, 211, 238, 0.75));
+      }
+    }
     .tera-aura {
       filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.85)) drop-shadow(0 0 22px rgba(232, 121, 249, 0.75));
     }
     .mega-aura {
-      filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.85)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.8));
+      animation: megaAuraPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes megaFlashBg {
+      0% { opacity: 0; }
+      28% { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+    .anim-mega-flash {
+      animation: megaFlashBg 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .glass-panel {
       background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(148, 163, 184, 0.16);
     }
+
+    /* 質感按鈕樣式系統 */
+    .btn-glossy {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+    .btn-glossy::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 70%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-glossy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+    .btn-glossy:hover:not(:disabled)::after {
+      transform: translateX(100%);
+    }
+    .btn-glossy:active:not(:disabled) {
+      transform: translateY(1px) scale(0.97);
+    }
+    .btn-move-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-move-card:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      border-color: rgba(56, 189, 248, 0.78);
+      background: linear-gradient(160deg, rgba(30, 58, 95, 0.95), rgba(15, 23, 42, 0.98));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 18px rgba(14, 165, 233, 0.28);
+    }
+    .btn-move-card:active:not(:disabled) {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* 3D 立體透視對戰舞台 */
+    .stage-3d-viewport {
+      perspective: 950px;
+    }
+    .stage-3d-inner {
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+    .stage-3d-inner.cam-transition {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    @keyframes cinemaBarsIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .letsgo-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background: radial-gradient(circle at center, rgba(0,0,0,0) 45%, rgba(2,6,23,0.68) 100%);
+      animation: cinemaBarsIn 0.2s ease-out both;
+    }
+    .cinema-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 0;
+      background: #020617;
+      z-index: 18;
+      pointer-events: none;
+      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cinema-bar.top { top: 0; }
+    .cinema-bar.bottom { bottom: 0; }
+    .cinema-active .cinema-bar { height: 22px; }
+    /* 動畫風格熱血速度線背景 (Action Speed Lines) */
+    @keyframes speedLinesSlide {
+      0% { background-position: 0 0; }
+      100% { background-position: -240px 0; }
+    }
+    .anime-speedlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      background-image: repeating-linear-gradient(
+        -12deg,
+        var(--sl-c1, rgba(249,115,22,0.55)) 0px,
+        var(--sl-c1, rgba(249,115,22,0.55)) 8px,
+        var(--sl-c2, rgba(254,240,138,0.45)) 8px,
+        var(--sl-c2, rgba(254,240,138,0.45)) 14px,
+        rgba(0,0,0,0) 14px,
+        rgba(0,0,0,0) 32px
+      );
+      background-size: 240px 240px;
+      animation: speedLinesSlide 0.28s linear infinite;
+    }
+    .anime-speedlines.active { opacity: 1; }
+    .sprite-3d-base {
+      transform-style: preserve-3d;
+    }
+    .sprite-3d-pedestal {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 118%;
+      height: 36px;
+      transform: translateX(-50%) rotateX(72deg);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .pedestal-player {
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0.18) 55%, rgba(0, 0, 0, 0) 75%);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(186, 230, 253, 0.55);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+    }
+    .pedestal-enemy {
+      background: radial-gradient(ellipse at center, rgba(244, 63, 94, 0.5) 0%, rgba(225, 29, 72, 0.16) 55%, rgba(0, 0, 0, 0) 75%);
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.4), inset 0 0 12px rgba(254, 205, 211, 0.5);
+      border: 1.5px solid rgba(251, 113, 133, 0.55);
+    }
+    .sprite-3d-shadow {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      width: 66%;
+      height: 16px;
+      transform: translateX(-50%) rotateX(70deg);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0) 72%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-12{bottom:-3rem}.-left-12{left:-3rem}.-right-12{right:-3rem}.-top-12{top:-3rem}.bottom-2\.5{bottom:0.625rem}.bottom-3{bottom:0.75rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-6{left:1.5rem}.right-2\.5{right:0.625rem}.right-6{right:1.5rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.top-6{top:1.5rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-28{height:7rem}.h-32{height:8rem}.h-56{height:14rem}.h-8{height:2rem}.h-\[175px\]{height:175px}.h-\[270px\]{height:270px}.h-fit{height:-moz-fit-content;height:fit-content}.h-full{height:100%}.h-11{height:2.75rem}.max-h-\[68vh\]{max-height:68vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-28{width:7rem}.w-32{width:8rem}.w-56{width:14rem}.w-8{width:2rem}.w-\[210px\]{width:210px}.w-\[225px\]{width:225px}.w-full{width:100%}.w-11{width:2.75rem}.min-w-\[260px\]{min-width:260px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[10px\]{border-radius:10px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-400\/50{border-color:rgb(251 191 36 / 0.5)}.border-amber-400\/80{border-color:rgb(251 191 36 / 0.8)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-cyan-400\/30{border-color:rgb(34 211 238 / 0.3)}.border-cyan-400\/40{border-color:rgb(34 211 238 / 0.4)}.border-cyan-400\/50{border-color:rgb(34 211 238 / 0.5)}.border-cyan-400\/60{border-color:rgb(34 211 238 / 0.6)}.border-cyan-500\/25{border-color:rgb(6 182 212 / 0.25)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-fuchsia-500\/40{border-color:rgb(217 70 239 / 0.4)}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-rose-400\/40{border-color:rgb(251 113 133 / 0.4)}.border-rose-500\/25{border-color:rgb(244 63 94 / 0.25)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-950\/35{background-color:rgb(69 26 3 / 0.35)}.bg-amber-950\/90{background-color:rgb(69 26 3 / 0.9)}.bg-black\/30{background-color:rgb(0 0 0 / 0.3)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-500\/25{background-color:rgb(6 182 212 / 0.25)}.bg-cyan-500\/30{background-color:rgb(6 182 212 / 0.3)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/60{background-color:rgb(2 44 34 / 0.6)}.bg-emerald-950\/90{background-color:rgb(2 44 34 / 0.9)}.bg-fuchsia-950\/90{background-color:rgb(74 4 78 / 0.9)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/90{background-color:rgb(30 27 75 / 0.9)}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-950\/80{background-color:rgb(76 5 25 / 0.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-\[radial-gradient\(ellipse_at_top\2c _\#162238_0\%\2c _\#090d16_75\%\)\]{background-image:radial-gradient(ellipse at top, #162238 0%, #090d16 75%)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#0b1528\]{--tw-gradient-from:#0b1528 var(--tw-gradient-from-position);--tw-gradient-to:rgb(11 21 40 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500\/20{--tw-gradient-from:rgb(245 158 11 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/20{--tw-gradient-from:rgb(6 182 212 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-600\/90{--tw-gradient-from:rgb(8 145 178 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(8 145 178 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600\/90{--tw-gradient-from:rgb(5 150 105 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-600\/90{--tw-gradient-from:rgb(225 29 72 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(225 29 72 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#132644\]{--tw-gradient-to:rgb(19 38 68 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #132644 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-cyan-200{--tw-gradient-to:rgb(165 243 252 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a5f3fc var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-950\/70{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(30 27 75 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-rose-400{--tw-gradient-to:rgb(251 113 133 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fb7185 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#0f1c2e\]{--tw-gradient-to:#0f1c2e var(--tw-gradient-to-position)}.to-amber-200{--tw-gradient-to:#fde68a var(--tw-gradient-to-position)}.to-amber-600\/90{--tw-gradient-to:rgb(217 119 6 / 0.9) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-blue-700\/90{--tw-gradient-to:rgb(29 78 216 / 0.9) var(--tw-gradient-to-position)}.to-cyan-300{--tw-gradient-to:#67e8f9 var(--tw-gradient-to-position)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-fuchsia-500\/20{--tw-gradient-to:rgb(217 70 239 / 0.2) var(--tw-gradient-to-position)}.to-indigo-500\/20{--tw-gradient-to:rgb(99 102 241 / 0.2) var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.to-teal-700\/90{--tw-gradient-to:rgb(15 118 110 / 0.9) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-\[1px\]{padding:1px}.p-\[2px\]{padding:2px}.p-1\.5{padding:0.375rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:0.25rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-100\/90{color:rgb(207 250 254 / 0.9)}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-100\/90{color:rgb(209 250 229 / 0.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-fuchsia-300{--tw-text-opacity:1;color:rgb(240 171 252 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-rose-100\/90{color:rgb(255 228 230 / 0.9)}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-55{opacity:0.55}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_30px_rgba\(251\2c 191\2c 36\2c 0\.5\)\]{--tw-shadow:0 0 30px rgba(251,191,36,0.5);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-900\/40{--tw-shadow-color:rgb(22 78 99 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-950\/50{--tw-shadow-color:rgb(8 51 68 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-950\/50{--tw-shadow-color:rgb(2 44 34 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-rose-950\/50{--tw-shadow-color:rgb(76 5 25 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_6px_12px_rgba\(0\2c 0\2c 0\2c 0\.55\)\]{--tw-drop-shadow:drop-shadow(0 6px 12px rgba(0,0,0,0.55));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-cyan-400\/60:hover{border-color:rgb(34 211 238 / 0.6)}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-900:hover{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-400:hover{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-500:hover{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-500\/40:hover{background-color:rgb(6 182 212 / 0.4)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500\/35:hover{background-color:rgb(16 185 129 / 0.35)}.hover\:bg-emerald-900:hover{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.hover\:bg-fuchsia-900:hover{--tw-bg-opacity:1;background-color:rgb(112 26 117 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-900:hover{--tw-bg-opacity:1;background-color:rgb(49 46 129 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:from-cyan-400:hover{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-cyan-500:hover{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-rose-500:hover{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-500:hover{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.hover\:to-blue-500:hover{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.hover\:to-blue-600:hover{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.hover\:to-teal-500:hover{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.hover\:to-teal-600:hover{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.hover\:text-cyan-300:hover{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.focus\:border-indigo-400:focus{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:from-slate-800:disabled{--tw-gradient-from:#1e293b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 41 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.disabled\:to-slate-800:disabled{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:bottom-3{bottom:0.75rem}.sm\:bottom-3\.5{bottom:0.875rem}.sm\:left-16{left:4rem}.sm\:left-4{left:1rem}.sm\:right-16{right:4rem}.sm\:right-4{right:1rem}.sm\:top-3\.5{top:0.875rem}.sm\:top-5{top:1.25rem}.sm\:h-36{height:9rem}.sm\:h-40{height:10rem}.sm\:h-\[310px\]{height:310px}.sm\:w-36{width:9rem}.sm\:w-40{width:10rem}.sm\:w-\[250px\]{width:250px}.sm\:w-\[265px\]{width:265px}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:text-left{text-align:left}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:h-\[196px\]{height:196px}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
-<body class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#162238_0%,_#090d16_75%)]">
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-12{bottom:-3rem}.-left-12{left:-3rem}.-right-12{right:-3rem}.-top-12{top:-3rem}.bottom-2\.5{bottom:0.625rem}.bottom-3{bottom:0.75rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-6{left:1.5rem}.right-2\.5{right:0.625rem}.right-6{right:1.5rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.top-6{top:1.5rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-28{height:7rem}.h-32{height:8rem}.h-4{height:1rem}.h-56{height:14rem}.h-8{height:2rem}.h-\[175px\]{height:175px}.h-\[270px\]{height:270px}.h-fit{height:-moz-fit-content;height:fit-content}.h-full{height:100%}.h-11{height:2.75rem}.h-12{height:3rem}.max-h-\[68vh\]{max-height:68vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-28{width:7rem}.w-32{width:8rem}.w-4{width:1rem}.w-56{width:14rem}.w-8{width:2rem}.w-\[210px\]{width:210px}.w-\[225px\]{width:225px}.w-full{width:100%}.w-11{width:2.75rem}.w-12{width:3rem}.w-2\.5{width:0.625rem}.min-w-\[260px\]{min-width:260px}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[10px\]{border-radius:10px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-amber-300\/60{border-color:rgb(252 211 77 / 0.6)}.border-amber-300\/65{border-color:rgb(252 211 77 / 0.65)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-400\/45{border-color:rgb(251 191 36 / 0.45)}.border-amber-400\/80{border-color:rgb(251 191 36 / 0.8)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-cyan-300\/50{border-color:rgb(103 232 249 / 0.5)}.border-cyan-300\/55{border-color:rgb(103 232 249 / 0.55)}.border-cyan-300\/60{border-color:rgb(103 232 249 / 0.6)}.border-cyan-300\/65{border-color:rgb(103 232 249 / 0.65)}.border-cyan-400\/30{border-color:rgb(34 211 238 / 0.3)}.border-cyan-400\/40{border-color:rgb(34 211 238 / 0.4)}.border-cyan-400\/50{border-color:rgb(34 211 238 / 0.5)}.border-cyan-400\/60{border-color:rgb(34 211 238 / 0.6)}.border-cyan-500\/25{border-color:rgb(6 182 212 / 0.25)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-cyan-500\/40{border-color:rgb(6 182 212 / 0.4)}.border-emerald-300\/50{border-color:rgb(110 231 183 / 0.5)}.border-emerald-300\/55{border-color:rgb(110 231 183 / 0.55)}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-emerald-400\/45{border-color:rgb(52 211 153 / 0.45)}.border-emerald-400\/50{border-color:rgb(52 211 153 / 0.5)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-fuchsia-400\/45{border-color:rgb(232 121 249 / 0.45)}.border-indigo-300\/50{border-color:rgb(165 180 252 / 0.5)}.border-indigo-400\/45{border-color:rgb(129 140 248 / 0.45)}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-rose-300\/50{border-color:rgb(253 164 175 / 0.5)}.border-rose-300\/55{border-color:rgb(253 164 175 / 0.55)}.border-rose-500\/25{border-color:rgb(244 63 94 / 0.25)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-slate-500\/80{border-color:rgb(100 116 139 / 0.8)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-600\/80{border-color:rgb(71 85 105 / 0.8)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-slate-800\/40{border-color:rgb(30 41 59 / 0.4)}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-950\/35{background-color:rgb(69 26 3 / 0.35)}.bg-black\/30{background-color:rgb(0 0 0 / 0.3)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-500\/25{background-color:rgb(6 182 212 / 0.25)}.bg-cyan-500\/30{background-color:rgb(6 182 212 / 0.3)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-500\/25{background-color:rgb(16 185 129 / 0.25)}.bg-emerald-950\/60{background-color:rgb(2 44 34 / 0.6)}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-rose-950\/80{background-color:rgb(76 5 25 / 0.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-950\/60{background-color:rgb(8 51 68 / 0.6)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.bg-indigo-700{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139 / var(--tw-bg-opacity, 1))}.bg-stone-500{--tw-bg-opacity:1;background-color:rgb(120 113 108 / var(--tw-bg-opacity, 1))}.bg-violet-800{--tw-bg-opacity:1;background-color:rgb(91 33 182 / var(--tw-bg-opacity, 1))}.bg-rose-500\/25{background-color:rgb(244 63 94 / 0.25)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-\[radial-gradient\(circle_at_center\2c _rgba\(255\2c 255\2c 255\2c 0\.95\)_0\%\2c _rgba\(251\2c 191\2c 36\2c 0\.65\)_30\%\2c _rgba\(168\2c 85\2c 247\2c 0\.55\)_65\%\2c _rgba\(56\2c 189\2c 248\2c 0\.35\)_100\%\)\]{background-image:radial-gradient(circle at center, rgba(255,255,255,0.95) 0%, rgba(251,191,36,0.65) 30%, rgba(168,85,247,0.55) 65%, rgba(56,189,248,0.35) 100%)}.bg-\[radial-gradient\(ellipse_at_top\2c _\#162238_0\%\2c _\#090d16_75\%\)\]{background-image:radial-gradient(ellipse at top, #162238 0%, #090d16 75%)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#0b1528\]{--tw-gradient-from:#0b1528 var(--tw-gradient-from-position);--tw-gradient-to:rgb(11 21 40 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 211 77 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500\/35{--tw-gradient-from:rgb(245 158 11 / 0.35) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-800\/95{--tw-gradient-from:rgb(146 64 14 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(146 64 14 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/35{--tw-gradient-from:rgb(6 182 212 / 0.35) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-800\/95{--tw-gradient-from:rgb(6 95 70 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 95 70 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-fuchsia-800\/95{--tw-gradient-from:rgb(134 25 143 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(134 25 143 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-800\/95{--tw-gradient-from:rgb(55 48 163 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(55 48 163 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-700{--tw-gradient-from:#334155 var(--tw-gradient-from-position);--tw-gradient-to:rgb(51 65 85 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-800{--tw-gradient-from:#1e293b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 41 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#132644\]{--tw-gradient-to:rgb(19 38 68 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #132644 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-cyan-200{--tw-gradient-to:rgb(165 243 252 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a5f3fc var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-emerald-600{--tw-gradient-to:rgb(5 150 105 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #059669 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-950\/70{--tw-gradient-to:rgb(30 27 75 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(30 27 75 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-orange-500\/30{--tw-gradient-to:rgb(249 115 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(249 115 22 / 0.3) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-rose-400{--tw-gradient-to:rgb(251 113 133 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fb7185 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-rose-600{--tw-gradient-to:rgb(225 29 72 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #e11d48 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-500\/30{--tw-gradient-to:rgb(14 165 233 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(14 165 233 / 0.3) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-sky-600{--tw-gradient-to:rgb(2 132 199 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0284c7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#0f1c2e\]{--tw-gradient-to:#0f1c2e var(--tw-gradient-to-position)}.to-amber-200{--tw-gradient-to:#fde68a var(--tw-gradient-to-position)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-amber-950\/95{--tw-gradient-to:rgb(69 26 3 / 0.95) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-cyan-300{--tw-gradient-to:#67e8f9 var(--tw-gradient-to-position)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-emerald-700{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.to-emerald-950\/95{--tw-gradient-to:rgb(2 44 34 / 0.95) var(--tw-gradient-to-position)}.to-fuchsia-500\/35{--tw-gradient-to:rgb(217 70 239 / 0.35) var(--tw-gradient-to-position)}.to-fuchsia-950\/95{--tw-gradient-to:rgb(74 4 78 / 0.95) var(--tw-gradient-to-position)}.to-indigo-500\/35{--tw-gradient-to:rgb(99 102 241 / 0.35) var(--tw-gradient-to-position)}.to-indigo-700{--tw-gradient-to:#4338ca var(--tw-gradient-to-position)}.to-indigo-950\/95{--tw-gradient-to:rgb(30 27 75 / 0.95) var(--tw-gradient-to-position)}.to-rose-700{--tw-gradient-to:#be123c var(--tw-gradient-to-position)}.to-slate-800{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.to-teal-700{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-\[1px\]{padding:1px}.p-\[2px\]{padding:2px}.p-1\.5{padding:0.375rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:0.25rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254 / var(--tw-text-opacity, 1))}.text-cyan-100\/90{color:rgb(207 250 254 / 0.9)}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-100\/90{color:rgb(209 250 229 / 0.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-fuchsia-200{--tw-text-opacity:1;color:rgb(245 208 254 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-rose-100\/90{color:rgb(255 228 230 / 0.9)}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-55{opacity:0.55}.opacity-80{opacity:0.8}.opacity-40{opacity:0.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_30px_rgba\(251\2c 191\2c 36\2c 0\.5\)\]{--tw-shadow:0 0 30px rgba(251,191,36,0.5);--tw-shadow-colored:0 0 30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_6px_\#22d3ee\]{--tw-shadow:0 0 6px #22d3ee;--tw-shadow-colored:0 0 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_6px_\#f43f5e\]{--tw-shadow:0 0 6px #f43f5e;--tw-shadow-colored:0 0 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-950\/50{--tw-shadow-color:rgb(8 51 68 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77 / var(--tw-ring-opacity, 1))}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_6px_rgba\(251\2c 191\2c 36\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 0 6px rgba(251,191,36,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_12px_16px_rgba\(0\2c 0\2c 0\2c 0\.58\)\]{--tw-drop-shadow:drop-shadow(0 12px 16px rgba(0,0,0,0.58));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_16px_rgba\(251\2c 146\2c 60\2c 0\.85\)\]{--tw-drop-shadow:drop-shadow(0 0 16px rgba(251,146,60,0.85));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-cyan-400\/70:hover{border-color:rgb(34 211 238 / 0.7)}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-cyan-300:hover{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.focus\:border-indigo-400:focus{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.disabled\:border-slate-700:disabled{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.disabled\:from-slate-800:disabled{--tw-gradient-from:#1e293b var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 41 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.disabled\:to-slate-800:disabled{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.disabled\:opacity-45:disabled{opacity:0.45}@media (min-width: 640px){.sm\:bottom-3{bottom:0.75rem}.sm\:bottom-3\.5{bottom:0.875rem}.sm\:left-16{left:4rem}.sm\:left-4{left:1rem}.sm\:right-16{right:4rem}.sm\:right-4{right:1rem}.sm\:top-3\.5{top:0.875rem}.sm\:top-5{top:1.25rem}.sm\:h-36{height:9rem}.sm\:h-40{height:10rem}.sm\:h-\[310px\]{height:310px}.sm\:w-36{width:9rem}.sm\:w-40{width:10rem}.sm\:w-\[250px\]{width:250px}.sm\:w-\[265px\]{width:265px}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:text-left{text-align:left}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:h-\[196px\]{height:196px}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#162238_0%,_#090d16_75%)]" data-__gcrweb-annotatedpagecontent-processed="137EFA2C5691EBB2F245311CB1D792C4">
 
   <!-- 頂部全域導覽列 -->
   <header class="w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
@@ -904,33 +1086,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
 
         <!-- 匯出最新版網頁給好友 -->
-        <button onclick="app.exportLatestHtml()" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition active:scale-95" title="下載最新完整版網頁分享給好友">
+        <button onclick="app.exportLatestHtml()" class="btn-glossy px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-emerald-800/95 to-emerald-950/95 border border-emerald-400/45 text-xs font-bold text-emerald-200" title="下載最新完整版網頁分享給好友">
           📤 分享最新版
         </button>
 
         <!-- 平板專用一鍵複製完整 HTML -->
-        <button onclick="app.copyLatestHtml()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/90 hover:bg-amber-900 border border-amber-500/40 text-xs font-bold text-amber-300 transition active:scale-95" title="平板專用：一鍵複製完整 HTML 程式碼">
+        <button onclick="app.copyLatestHtml()" class="btn-glossy px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-800/95 to-amber-950/95 border border-amber-400/45 text-xs font-bold text-amber-200" title="平板專用：一鍵複製完整 HTML 程式碼">
           📋 複製HTML
         </button>
 
         <!-- 存檔管理（匯出／匯入進度） -->
-        <button onclick="app.openSaveModal()" class="px-2.5 py-1.5 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-500/40 text-xs font-bold text-indigo-300 transition active:scale-95" title="備份或還原段位與隊伍存檔">
+        <button onclick="app.openSaveModal()" class="btn-glossy px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-indigo-800/95 to-indigo-950/95 border border-indigo-400/45 text-xs font-bold text-indigo-200" title="備份或還原段位與隊伍存檔">
           💾 存檔
         </button>
 
         <!-- 自訂背景照片（直接用平板相簿裡的照片當競技場背景） -->
-        <button onclick="document.getElementById('bg-photo-input').click()" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-950/90 hover:bg-fuchsia-900 border border-fuchsia-500/40 text-xs font-bold text-fuchsia-300 transition active:scale-95" title="直接選擇照片作為遊戲與對戰舞台背景">
+        <button onclick="document.getElementById('bg-photo-input').click()" class="btn-glossy px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-fuchsia-800/95 to-fuchsia-950/95 border border-fuchsia-400/45 text-xs font-bold text-fuchsia-200" title="直接選擇照片作為遊戲與對戰舞台背景">
           🖼️ 換背景
         </button>
         <input id="bg-photo-input" type="file" accept="image/*" class="hidden" onchange="app.handleBgPhotoUpload(event)">
 
         <!-- 倍速切換 -->
-        <button id="speed-toggle-btn" onclick="app.toggleBattleSpeed()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 transition active:scale-95">
+        <button id="speed-toggle-btn" onclick="app.toggleBattleSpeed()" class="btn-glossy px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-600/80 text-xs font-bold text-cyan-300">
           ⏩ 1x 速度
         </button>
 
         <!-- 音效開關 -->
-        <button id="sound-toggle-btn" onclick="app.toggleSound()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition active:scale-95" title="音效開關">
+        <button id="sound-toggle-btn" onclick="app.toggleSound()" class="btn-glossy p-2 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-600/80 text-slate-200 text-xs font-bold" title="音效開關">
           🔊
         </button>
       </div>
@@ -970,33 +1152,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
             <div id="home-roster-preview" class="grid grid-cols-3 gap-2">
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/383.png" alt="groudon" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('groudon',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">固拉多</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/143.png" alt="snorlax" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('snorlax',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">卡比獸</div>
         </div>
       
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/998.png" alt="baxcalibur" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('baxcalibur',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">戟脊龍</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/59.png" alt="arcanine" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('arcanine',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">風速狗</div>
         </div>
       
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/959.png" alt="tinkaton" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('tinkaton',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">巨鍛匠</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/384.png" alt="rayquaza" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('rayquaza',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">烈空坐</div>
         </div>
       
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png" alt="gardevoir" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('gardevoir',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">沙奈朵</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/448.png" alt="lucario" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('lucario',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">路卡利歐</div>
         </div>
       
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/887.png" alt="dragapult" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('dragapult',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">多龍巴魯托</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/445.png" alt="garchomp" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('garchomp',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">烈咬陸鯊</div>
         </div>
       
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5 flex flex-col items-center">
-          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png" alt="gyarados" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none  drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('gyarados',false,false);"></div>
-          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">暴鯉龍</div>
+          <div class="w-11 h-11"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/9.png" alt="blastoise" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('blastoise',false,false);}"></div>
+          <div class="text-[10px] font-bold text-slate-200 truncate w-full text-center mt-0.5">水箭龜</div>
         </div>
       </div>
           </div>
@@ -1005,14 +1187,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <!-- 四大核心模式按鈕 -->
       <div class="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <button onclick="app.startTeamPreview('ranked')" class="group relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-rose-600/90 to-amber-600/90 hover:from-rose-500 hover:to-amber-500 border border-rose-400/40 text-left shadow-lg shadow-rose-950/50 transition active:scale-[0.98]">
+        <button onclick="app.startTeamPreview('ranked')" class="btn-glossy group relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-rose-500 via-rose-600 to-amber-600 border border-rose-300/55 text-left">
           <div class="text-xs font-esports font-bold text-amber-200">RANKED BATTLE</div>
           <div class="text-lg font-black text-white mt-0.5">🏆 級別對戰</div>
           <p class="text-xs text-rose-100/90 mt-1">挑戰全球訓練家，晉升大師球級！</p>
           <div id="home-ranked-stats" class="mt-2.5 text-[11px] font-bold bg-black/30 inline-block px-2.5 py-1 rounded-lg text-amber-200">戰績：0 勝 0 敗 • 連勝 0</div>
         </button>
 
-        <button onclick="app.startTeamPreview('casual')" class="group p-4 rounded-2xl bg-gradient-to-br from-cyan-600/90 to-blue-700/90 hover:from-cyan-500 hover:to-blue-600 border border-cyan-400/40 text-left shadow-lg shadow-cyan-950/50 transition active:scale-[0.98]">
+        <button onclick="app.startTeamPreview('casual')" class="btn-glossy group p-4 rounded-2xl bg-gradient-to-br from-cyan-500 via-sky-600 to-blue-700 border border-cyan-300/55 text-left">
           <div class="text-xs font-esports font-bold text-cyan-200">CASUAL MATCH</div>
           <div class="text-lg font-black text-white mt-0.5">⚔️ 自由對戰</div>
           <p class="text-xs text-cyan-100/90 mt-1">無積分壓力，自由測試各種戰術。</p>
@@ -1021,7 +1203,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </button>
 
-        <button onclick="app.openOnlineLobby()" class="group p-4 rounded-2xl bg-gradient-to-br from-emerald-600/90 to-teal-700/90 hover:from-emerald-500 hover:to-teal-600 border border-emerald-400/50 text-left shadow-lg shadow-emerald-950/50 transition active:scale-[0.98]">
+        <button onclick="app.openOnlineLobby()" class="btn-glossy group p-4 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 border border-emerald-300/55 text-left">
           <div class="text-xs font-esports font-bold text-emerald-200">ONLINE PVP</div>
           <div class="text-lg font-black text-white mt-0.5">🌐 聯機對戰</div>
           <p class="text-xs text-emerald-100/90 mt-1">建立 6 位數房號或輸入房號與好友即時 PVP！</p>
@@ -1030,7 +1212,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </button>
 
-        <button onclick="app.openTeamBuilder()" class="group p-4 rounded-2xl bg-slate-900/95 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/60 text-left shadow-lg transition active:scale-[0.98]">
+        <button onclick="app.openTeamBuilder()" class="btn-glossy group p-4 rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 border border-slate-600/80 hover:border-cyan-400/70 text-left">
           <div class="text-xs font-esports font-bold text-slate-400">TEAM BUILDER</div>
           <div class="text-lg font-black text-white mt-0.5">🧰 隊伍編成</div>
           <p class="text-xs text-slate-400 mt-1">自由搭配 6 隻王牌戰隊、道具與技能。</p>
@@ -1042,14 +1224,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- 1.5 線上聯機對戰大廳 (Online PVP Lobby) -->
-    <section id="screen-online" class="flex-1 flex flex-col justify-center items-center py-4 gap-4">
+    <section id="screen-online" class="hidden flex-1 flex flex-col justify-center items-center py-4 gap-4">
       <div class="w-full max-w-2xl bg-slate-900/95 border border-emerald-500/40 rounded-3xl p-5 shadow-2xl">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
           <div>
             <div class="text-xs font-esports font-bold text-emerald-400">PEER-TO-PEER LINK BATTLE • v2.5</div>
             <h2 class="text-xl font-black text-white">🌐 線上聯機競技大廳</h2>
           </div>
-          <button onclick="app.leaveOnlineLobby()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">返回大廳</button>
+          <button onclick="app.leaveOnlineLobby()" class="btn-glossy px-3 py-1.5 rounded-xl bg-gradient-to-b from-slate-700 to-slate-800 border border-slate-600 text-xs font-bold text-slate-200">返回大廳</button>
         </div>
 
         <!-- 版本提示卡片 -->
@@ -1058,10 +1240,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             💡 若好友仍在使用舊版網頁，可下載最新版 HTML 傳給對方，或按「複製 HTML」貼上至免費網站發布！
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="app.copyLatestHtml()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs">
+            <button onclick="app.copyLatestHtml()" class="btn-glossy px-3 py-1.5 rounded-xl bg-gradient-to-b from-cyan-400 to-cyan-600 border border-cyan-300/60 text-slate-950 font-black text-xs">
               📋 複製 HTML
             </button>
-            <button onclick="app.exportLatestHtml()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">
+            <button onclick="app.exportLatestHtml()" class="btn-glossy px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 border border-amber-300/60 text-slate-950 font-black text-xs">
               📥 下載最新版
             </button>
           </div>
@@ -1081,17 +1263,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="text-xs font-black text-emerald-300">房主模式</div>
               <p class="text-[11px] text-slate-400 mt-0.5">生成 6 位數專屬對戰房號，邀請好友加入對決。</p>
             </div>
-            <button onclick="app.createPvpRoom()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition active:scale-95">
+            <button onclick="app.createPvpRoom()" class="btn-glossy w-full py-2.5 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 border border-emerald-300/50 text-white font-black text-sm">
               ＋ 建立對戰房間
             </button>
-            <div id="pvp-host-box" class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-center space-y-2">
+            <div id="pvp-host-box" class="hidden p-3 rounded-xl bg-emerald-950/60 border border-emerald-400/40 text-center space-y-2">
               <div class="text-[10px] text-emerald-200 font-bold">房間號碼（分享給好友）</div>
-              <div id="pvp-room-code-display" class="text-2xl font-esports font-black tracking-[0.25em] text-white">741612</div>
+              <div id="pvp-room-code-display" class="text-2xl font-esports font-black tracking-[0.25em] text-white">------</div>
               <div class="flex flex-wrap justify-center gap-2">
-                <button onclick="app.copyRoomCode()" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-xs font-bold text-emerald-200">
+                <button onclick="app.copyRoomCode()" class="btn-glossy px-3 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-xs font-bold text-emerald-200">
                   📋 複製房號
                 </button>
-                <button onclick="app.copyInviteLink()" class="px-3 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/60 text-xs font-bold text-cyan-200">
+                <button onclick="app.copyInviteLink()" class="btn-glossy px-3 py-1 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-xs font-bold text-cyan-200">
                   🔗 複製邀請連結
                 </button>
               </div>
@@ -1105,13 +1287,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <p class="text-[11px] text-slate-400 mt-0.5">輸入好友提供的 6 位數數字房號立即連線。</p>
             </div>
             <input id="pvp-join-code-input" type="text" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數房號" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 outline-none text-center font-esports text-lg font-black tracking-[0.2em] text-white" __gcruniqueid="2">
-            <button onclick="app.joinPvpRoom()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-black text-sm transition active:scale-95">
+            <button onclick="app.joinPvpRoom()" class="btn-glossy w-full py-2.5 rounded-xl bg-gradient-to-b from-cyan-500 to-blue-700 border border-cyan-300/50 text-white font-black text-sm">
               → 加入房間
             </button>
           </div>
         </div>
 
-        <div id="pvp-status-bar" class="mt-4 text-center text-xs font-bold text-amber-300">✅ 房間 741612 已建立！請將房號或邀請連結分享給好友加入...</div>
+        <div id="pvp-status-bar" class="mt-4 text-center text-xs font-bold text-amber-300"></div>
       </div>
     </section>
 
@@ -1123,10 +1305,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <p class="text-xs text-slate-400">點選下方寶可夢加入或替換戰隊，並為每位成員配置攜帶道具與 4 個對戰招式</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="app.randomizeTeam()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition">
+          <button onclick="app.randomizeTeam()" class="btn-glossy px-3 py-2 rounded-xl bg-gradient-to-b from-slate-700 to-slate-900 border border-slate-500/80 text-xs font-bold text-amber-300">
             🎲 隨機推薦陣容
           </button>
-          <button onclick="app.goHome()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-xs font-black text-white shadow-lg shadow-cyan-900/40 transition">
+          <button onclick="app.goHome()" class="btn-glossy px-4 py-2 rounded-xl bg-gradient-to-b from-cyan-500 to-blue-600 border border-cyan-300/60 text-xs font-black text-white">
             ✔ 完成並儲存
           </button>
         </div>
@@ -1135,14 +1317,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1">
         <div id="builder-team-slots" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[68vh] overflow-y-auto custom-scroll pr-1"></div>
         <div class="lg:col-span-5 glass-panel rounded-2xl p-3.5 flex flex-col max-h-[68vh]">
-          <div class="text-xs font-black text-cyan-300 uppercase tracking-wider mb-2.5">可選競技寶可夢圖鑑 (37隻)</div>
-          <div id="builder-pokedex-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 overflow-y-auto custom-scroll pr-1"></div>
+          <div class="text-xs font-black text-cyan-300 uppercase tracking-wider mb-2.5">可選競技寶可夢圖鑑 (36隻)</div>
+          <div id="builder-pokedex-grid" class="grid grid-cols-2 gap-2 overflow-y-auto custom-scroll pr-1 flex-1"></div>
         </div>
       </div>
     </section>
 
     <!-- 3. 開戰前「六選三」陣容選秀畫面 (Team Preview) -->
-    <section id="screen-preview" class="hidden flex-1 flex flex-col justify-center items-center py-2 gap-4">
+    <section id="screen-preview" class="flex-1 flex flex-col justify-center items-center py-2 gap-4 hidden">
       <div class="w-full max-w-4xl glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
@@ -1154,43 +1336,137 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         <div class="bg-slate-950/80 border border-rose-500/25 rounded-2xl p-3">
           <div class="flex items-center justify-between mb-2">
-            <span id="preview-enemy-name" class="text-xs font-black text-rose-300">對手登錄陣容</span>
+            <span id="preview-enemy-name" class="text-xs font-black text-rose-300">對手陣容：神奧霸主・竹蘭</span>
             <span class="text-[11px] text-slate-400">觀察對手屬性與 Mega 潛力來決定首發！</span>
           </div>
-          <div id="preview-enemy-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          <div id="preview-enemy-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/681.png" alt="aegislash" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('aegislash',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">堅盾劍怪</div>
+        </div>
+      
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/815.png" alt="cinderace" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/815.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/815.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('cinderace',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">閃焰王牌</div>
+        </div>
+      
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/983.png" alt="kingambit" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/983.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('kingambit',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">仆斬將軍</div>
+        </div>
+      
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/823.png" alt="corviknight" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/823.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('corviknight',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">鋼鎧鴉</div>
+        </div>
+      
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/373.png" alt="salamence" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/373.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/373.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('salamence',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">暴飛龍</div>
+        </div>
+      
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col items-center">
+          <div class="w-12 h-12"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/212.png" alt="scizor" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/212.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/212.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('scizor',false,false);}"></div>
+          <div class="text-[11px] font-bold text-slate-200 truncate w-full text-center mt-1">巨鉗螳螂</div>
+        </div>
+      </div>
         </div>
 
         <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-3">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-black text-cyan-300">我方登錄陣容（點擊選擇順序 1 → 2 → 3）</span>
-            <span id="preview-count-label" class="text-xs font-bold text-amber-300">已選擇 0 / 3</span>
+            <span id="preview-count-label" class="text-xs font-bold text-amber-300">已選擇 3 / 3</span>
           </div>
-          <div id="preview-player-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          <div id="preview-player-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <button onclick="app.togglePreviewPick(0)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-slate-900/90 border-slate-800 hover:border-slate-600">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/143.png" alt="snorlax" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('snorlax',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">卡比獸</div>
+            <div class="text-[10px] text-amber-300 truncate">吃剩的東西</div>
+            <div class="mt-1">
+              <span class="text-[10px] text-slate-500">點擊出戰</span>
+            </div>
+          </div>
+        </button>
+      
+        <button onclick="app.togglePreviewPick(1)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-slate-900/90 border-slate-800 hover:border-slate-600">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/59.png" alt="arcanine" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('arcanine',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">風速狗</div>
+            <div class="text-[10px] text-amber-300 truncate">文柚果</div>
+            <div class="mt-1">
+              <span class="text-[10px] text-slate-500">點擊出戰</span>
+            </div>
+          </div>
+        </button>
+      
+        <button onclick="app.togglePreviewPick(2)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-cyan-950/60 border-cyan-400 shadow-lg shadow-cyan-950/50">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/384.png" alt="rayquaza" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('rayquaza',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">烈空坐</div>
+            <div class="text-[10px] text-amber-300 truncate">Mega進化石</div>
+            <div class="mt-1">
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black text-[10px]">首發 (1)</span>
+            </div>
+          </div>
+        </button>
+      
+        <button onclick="app.togglePreviewPick(3)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-slate-900/90 border-slate-800 hover:border-slate-600">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/448.png" alt="lucario" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('lucario',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">路卡利歐</div>
+            <div class="text-[10px] text-amber-300 truncate">Mega進化石</div>
+            <div class="mt-1">
+              <span class="text-[10px] text-slate-500">點擊出戰</span>
+            </div>
+          </div>
+        </button>
+      
+        <button onclick="app.togglePreviewPick(4)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-cyan-950/60 border-cyan-400 shadow-lg shadow-cyan-950/50">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/445.png" alt="garchomp" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('garchomp',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">烈咬陸鯊</div>
+            <div class="text-[10px] text-amber-300 truncate">Mega進化石</div>
+            <div class="mt-1">
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black text-[10px]">後備 (3)</span>
+            </div>
+          </div>
+        </button>
+      
+        <button onclick="app.togglePreviewPick(5)" class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 transition bg-cyan-950/60 border-cyan-400 shadow-lg shadow-cyan-950/50">
+          <div class="w-12 h-12 shrink-0"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/9.png" alt="blastoise" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('blastoise',false,false);}"></div>
+          <div class="min-w-0 flex-1">
+            <div class="font-black text-xs text-white truncate">水箭龜</div>
+            <div class="text-[10px] text-amber-300 truncate">Mega進化石</div>
+            <div class="mt-1">
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black text-[10px]">後備 (2)</span>
+            </div>
+          </div>
+        </button>
+      </div>
         </div>
 
         <div class="flex justify-end">
-          <button id="preview-confirm-btn" onclick="app.confirmTeamPreview()" disabled="" class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 font-black text-sm text-white shadow-lg transition">
-            請先選擇 3 隻出戰寶可夢
-          </button>
+          <button id="preview-confirm-btn" onclick="app.confirmTeamPreview()" class="btn-glossy w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 border border-cyan-300/50 disabled:border-slate-700 font-black text-sm text-white">⚔️ 鎖定陣容並進入競技場！</button>
         </div>
       </div>
     </section>
 
     <!-- 4. 競技場對戰畫面 (Battle Arena) -->
-    <section id="screen-battle" class="hidden flex-1 flex flex-col justify-between gap-2 pb-1">
+    <section id="screen-battle" class="flex-1 flex flex-col justify-between gap-2 pb-1">
       <div class="flex items-center justify-between glass-panel px-3 py-1.5 rounded-2xl text-xs">
         <div class="flex items-center gap-2">
-          <span id="battle-mode-label" class="font-black text-cyan-300">🏆 級別對戰</span>
-          <span id="battle-turn-label" class="px-2 py-0.5 rounded-md bg-slate-800 font-esports font-bold text-slate-200">TURN 1</span>
+          <span id="battle-mode-label" class="font-black text-cyan-300">🏆 級別對戰 • 新手球級</span>
+          <span id="battle-turn-label" class="px-2 py-0.5 rounded-md bg-slate-800 font-esports font-bold text-slate-200">TURN 2</span>
           <span id="battle-weather-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold">☀️ 晴朗</span>
         </div>
         <button onclick="document.getElementById('forfeit-modal').classList.remove('hidden')" class="px-2.5 py-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-500/30 text-rose-300 font-bold transition">
           🏳️ 投降
         </button>
       </div>
-
-      <!-- 主對戰舞台 -->
-      <div id="battle-stage" class="relative w-full h-[270px] sm:h-[310px] rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl bg-gradient-to-b from-[#0b1528] via-[#132644] to-[#0f1c2e]">
+      <!-- 主對戰舞台 (3D 立體透視視窗) -->
+      <div id="battle-stage" class="stage-3d-viewport relative w-full h-[270px] sm:h-[310px] rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl bg-gradient-to-b from-[#0b1528] via-[#132644] to-[#0f1c2e] anim-shake">
+        <div id="battle-stage-3d-inner" class="stage-3d-inner relative w-full h-full" style="transform-origin: 50% 50%; transform: rotateX(0deg) rotateY(0deg) scale(1);">
         <img id="battle-stage-photo" class="hidden absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none" alt="自訂對戰舞台背景">
         <svg id="battle-stage-svg" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" viewBox="0 0 800 320" preserveAspectRatio="none">
           <defs>
@@ -1214,12 +1490,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <ellipse cx="215" cy="268" rx="135" ry="30" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.5)" stroke-width="2"></ellipse>
         </svg>
 
-        <canvas id="vfx-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20" width="800" height="300"></canvas>
+        <canvas id="vfx-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20" width="898" height="308"></canvas>
 
-        <div id="move-cutin-banner" class="hidden absolute inset-x-0 top-1/2 -translate-y-1/2 z-30 pointer-events-none flex justify-center">
+        <!-- Mega 進化七彩閃光遮罩 -->
+        <div id="mega-flash-overlay" class="absolute inset-0 z-25 pointer-events-none bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.95)_0%,_rgba(251,191,36,0.65)_30%,_rgba(168,85,247,0.55)_65%,_rgba(56,189,248,0.35)_100%)] anim-mega-flash hidden"></div>
+
+        <!-- Let's Go 風格電影暗角遮罩 -->
+        <div id="letsgo-vignette-overlay" class="hidden letsgo-vignette"></div>
+        <!-- 動畫風格熱血速度線背景 -->
+        <div id="anime-speedlines-overlay" class="anime-speedlines"></div>
+        <!-- 電影上下黑邊 -->
+        <div class="cinema-bar top"></div>
+        <div class="cinema-bar bottom"></div>
+
+        <div id="move-cutin-banner" class="absolute inset-x-0 top-1/2 -translate-y-1/2 z-30 pointer-events-none flex justify-center hidden">
           <div class="anim-cutin px-6 py-2 rounded-2xl bg-slate-950/90 border-2 border-amber-400/80 shadow-[0_0_30px_rgba(251,191,36,0.5)] text-center">
-            <div id="cutin-sub" class="text-[10px] font-esports font-bold tracking-widest text-cyan-300">ULTIMATE MOVE</div>
-            <div id="cutin-title" class="text-lg sm:text-2xl font-black text-white tracking-wider">爆炸烈焰</div>
+            <div id="cutin-sub" class="text-[10px] font-esports font-bold tracking-widest text-cyan-300">PLAYER STRIKE</div>
+            <div id="cutin-title" class="text-lg sm:text-2xl font-black text-white tracking-wider">畫龍點睛</div>
           </div>
         </div>
 
@@ -1227,52 +1514,57 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-4 z-10 w-[210px] sm:w-[250px] glass-panel rounded-2xl p-2.5 border-rose-500/30 shadow-lg">
           <div class="flex items-center justify-between gap-1">
             <div class="flex items-center gap-1.5 truncate">
-              <span id="enemy-name" class="font-black text-xs sm:text-sm text-white truncate">噴火龍</span>
+              <span id="enemy-name" class="font-black text-xs sm:text-sm text-white truncate">堅盾劍怪</span>
               <span id="enemy-tera-badge" class="hidden text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/30 text-cyan-200 font-bold">💎太晶</span>
               <span id="enemy-status-badge" class="hidden text-[10px] px-1.5 py-0.2 rounded font-black"></span>
             </div>
-            <div id="enemy-balls" class="flex items-center gap-1 shrink-0"></div>
+            <div id="enemy-balls" class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span><span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span></div>
           </div>
-          <div id="enemy-types" class="flex items-center gap-1 mt-1"></div>
+          <div id="enemy-types" class="flex items-center gap-1 mt-1"><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-slate-500">鋼</span><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-violet-800">幽靈</span></div>
           <div class="mt-1.5 w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700/80 p-[1px]">
-            <div id="enemy-hp-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+            <div id="enemy-hp-bar" class="h-full rounded-full transition-all duration-300 bg-emerald-400" style="width: 57%;"></div>
           </div>
           <div class="flex items-center justify-between mt-1 text-[10px] text-slate-300 font-bold">
-            <span id="enemy-ability-tag" class="text-slate-400 truncate">特性：猛火</span>
-            <span id="enemy-hp-text" class="font-esports">100%</span>
+            <span id="enemy-ability-tag" class="text-slate-400 truncate">特性：戰鬥切換</span>
+            <span id="enemy-hp-text" class="font-esports">57%</span>
           </div>
           <div id="enemy-boosts" class="flex flex-wrap gap-1 mt-1"></div>
         </div>
 
         <!-- 右上舞台：對手寶可夢精靈立繪 -->
-        <div id="enemy-sprite-wrap" class="absolute top-6 right-6 sm:top-5 sm:right-16 z-10 w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center anim-float">
-          <div id="enemy-sprite" class="w-full h-full"></div>
+        <div id="enemy-sprite-wrap" class="sprite-3d-base absolute top-6 right-6 sm:top-5 sm:right-16 z-10 w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center anim-float anim-hit anim-charge anim-spec-e">
+          <div class="sprite-3d-pedestal pedestal-enemy"></div>
+          <div class="sprite-3d-shadow"></div>
+          <div id="enemy-sprite" class="w-full h-full " style="transform: translateZ(26px);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/681.png" alt="aegislash" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-e drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/681.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('aegislash',false,true);}"></div>
         </div>
 
         <!-- 左下舞台：我方寶可夢精靈立繪 -->
-        <div id="player-sprite-wrap" class="absolute bottom-3 left-6 sm:bottom-3 sm:left-16 z-10 w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center anim-float">
-          <div id="player-sprite" class="w-full h-full"></div>
+        <div id="player-sprite-wrap" class="sprite-3d-base absolute bottom-3 left-6 sm:bottom-3 sm:left-16 z-10 w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center anim-float anim-lunge-p anim-hit">
+          <div class="sprite-3d-pedestal pedestal-player"></div>
+          <div class="sprite-3d-shadow"></div>
+          <div id="player-sprite" class="w-full h-full mega-aura" style="transform: translateZ(34px);"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/10079.png" alt="rayquaza" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none anim-breathe-p drop-shadow-[0_0_16px_rgba(251,146,60,0.85)]" style="transform-origin: bottom center;" onerror="if(this.src!=='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png'){this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10079.png';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('rayquaza',true,false);}"></div>
         </div>
 
         <!-- 右下角：我方寶可夢狀態卡 -->
         <div class="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-4 z-20 w-[225px] sm:w-[265px] glass-panel rounded-2xl p-2.5 border-cyan-400/40 shadow-xl">
           <div class="flex items-center justify-between gap-1">
             <div class="flex items-center gap-1.5 truncate">
-              <span id="player-name" class="font-black text-xs sm:text-sm text-white truncate">路卡利歐</span>
+              <span id="player-name" class="font-black text-xs sm:text-sm text-white truncate">Mega烈空坐</span>
               <span id="player-tera-badge" class="hidden text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/30 text-cyan-200 font-bold">💎太晶</span>
               <span id="player-status-badge" class="hidden text-[10px] px-1.5 py-0.2 rounded font-black"></span>
             </div>
-            <div id="player-balls" class="flex items-center gap-1 shrink-0"></div>
+            <div id="player-balls" class="flex items-center gap-1 shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]"></span><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]"></span><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]"></span></div>
           </div>
-          <div id="player-types" class="flex items-center gap-1 mt-1"></div>
+          <div id="player-types" class="flex items-center gap-1 mt-1"><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-700">龍</span><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-400">飛行</span></div>
           <div class="mt-1.5 w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700/80 p-[1px]">
-            <div id="player-hp-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+            <div id="player-hp-bar" class="h-full rounded-full transition-all duration-300 bg-amber-400" style="width: 41%;"></div>
           </div>
           <div class="flex items-center justify-between mt-1 text-[10px] text-slate-200 font-bold">
             <span id="player-item-tag" class="text-amber-300 truncate">道具：Mega進化石</span>
-            <span id="player-hp-text" class="font-esports">145 / 145</span>
+            <span id="player-hp-text" class="font-esports">73 / 180</span>
           </div>
-          <div id="player-boosts" class="flex flex-wrap gap-1 mt-1"></div>
+          <div id="player-boosts" class="flex flex-wrap gap-1 mt-1"><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/25 text-rose-200">防-1</span><span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/25 text-rose-200">特防-1</span></div>
+        </div>
         </div>
       </div>
 
@@ -1281,18 +1573,63 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="lg:col-span-7 glass-panel rounded-2xl p-3 flex flex-col justify-between gap-2 h-fit lg:h-[196px]">
           <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2">
-              <button id="btn-mega" onclick="app.toggleSpecialIntent('mega')" class="hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-fuchsia-500/20 border border-amber-400/50 text-xs font-black text-amber-200 transition active:scale-95">
-                🧬 Mega 超級進化
+              <button id="btn-mega" onclick="app.toggleSpecialIntent('mega')" class="btn-glossy flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/35 via-orange-500/30 to-fuchsia-500/35 border border-amber-300/65 text-xs font-black text-amber-100 hidden">
+                <img src="https://static.wikia.nocookie.net/robloxpokemonbrickbronze/images/4/42/Megaevo.png/revision/latest?cb=20160828021945" alt="Mega" class="w-4 h-4 object-contain drop-shadow-[0_0_6px_rgba(251,191,36,0.8)]" onerror="this.onerror=null;this.replaceWith(document.createTextNode('🧬'));">
+                <span>Mega 超級進化</span>
               </button>
-              <button id="btn-tera" onclick="app.toggleSpecialIntent('tera')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 border border-cyan-400/50 text-xs font-black text-cyan-200 transition active:scale-95">
+              <button id="btn-tera" onclick="app.toggleSpecialIntent('tera')" class="btn-glossy px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/35 via-sky-500/30 to-indigo-500/35 border border-cyan-300/65 text-xs font-black text-cyan-100 opacity-40" disabled="">
                 💎 太晶化爆發
               </button>
             </div>
-            <button id="btn-switch-open" onclick="app.openSwitchModal(false)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-emerald-300 transition active:scale-95">
+            <button id="btn-switch-open" onclick="app.openSwitchModal(false)" class="btn-glossy px-3 py-1.5 rounded-xl bg-gradient-to-b from-slate-700 to-slate-900 border border-emerald-400/45 text-xs font-black text-emerald-300">
               🔄 替換寶可夢
             </button>
           </div>
-          <div id="battle-moves-grid" class="grid grid-cols-2 gap-2 flex-1"></div>
+          <div id="battle-moves-grid" class="grid grid-cols-2 gap-2 flex-1">
+        <button onclick="app.handlePlayerMove(0)" class="btn-move-card p-2.5 rounded-xl disabled:opacity-45 text-left flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black text-xs sm:text-sm text-white truncate">畫龍點睛</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 bg-indigo-400 shadow-sm">飛行</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-[10px] text-slate-400">
+            <span>物理 • 威力 120</span>
+            <span class="text-[10px] text-rose-300">效果不好</span>
+          </div>
+        </button>
+      
+        <button onclick="app.handlePlayerMove(1)" class="btn-move-card p-2.5 rounded-xl disabled:opacity-45 text-left flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black text-xs sm:text-sm text-white truncate">神速</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 bg-stone-500 shadow-sm">一般</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-[10px] text-slate-400">
+            <span>物理 • 威力 80</span>
+            <span class="text-[10px] text-slate-400">無效</span>
+          </div>
+        </button>
+      
+        <button onclick="app.handlePlayerMove(2)" class="btn-move-card p-2.5 rounded-xl disabled:opacity-45 text-left flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black text-xs sm:text-sm text-white truncate">龍之舞</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 bg-indigo-700 shadow-sm">龍</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-[10px] text-slate-400">
+            <span>變化 </span>
+            
+          </div>
+        </button>
+      
+        <button onclick="app.handlePlayerMove(3)" class="btn-move-card p-2.5 rounded-xl disabled:opacity-45 text-left flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-black text-xs sm:text-sm text-white truncate">地震</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 bg-amber-700 shadow-sm">地面</span>
+          </div>
+          <div class="flex items-center justify-between mt-1 text-[10px] text-slate-400">
+            <span>物理 • 威力 100</span>
+            <span class="text-[10px] text-amber-300 font-black">效果絕佳!</span>
+          </div>
+        </button>
+      </div>
         </div>
 
         <div class="lg:col-span-5 glass-panel rounded-2xl p-3 flex flex-col h-[175px] lg:h-[196px] overflow-hidden">
@@ -1300,7 +1637,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span class="text-xs font-black text-slate-300">📡 競技場實況轉播</span>
             <span class="text-[10px] text-slate-500">即時戰報紀錄</span>
           </div>
-          <div id="battle-log" class="flex-1 overflow-y-auto custom-scroll space-y-1 text-xs leading-relaxed pr-1"></div>
+          <div id="battle-log" class="flex-1 overflow-y-auto custom-scroll space-y-1 text-xs leading-relaxed pr-1"><div class="text-amber-300 font-black border-b border-slate-800/40 pb-1">🔥 對戰開始！對手派出了 堅盾劍怪，我方派出了 烈空坐！</div><div class="text-amber-300 font-black border-b border-slate-800/40 pb-1">🧬 我方的進化石散發七彩光芒！超進化為 Mega烈空坐！</div><div class="text-cyan-200 font-bold border-b border-slate-800/40 pb-1">我方 Mega烈空坐 使出了【畫龍點睛】！</div><div class="text-slate-400 border-b border-slate-800/40 pb-1">🛡️ 效果不太好... 造成了 66 點傷害。</div><div class="text-rose-200 font-bold border-b border-slate-800/40 pb-1">對手的 堅盾劍怪 使出了【暗影球】！</div><div class="text-slate-200 border-b border-slate-800/40 pb-1">⚔️ 對 Mega烈空坐 造成了 107 點傷害！</div><div class="text-emerald-300 border-b border-slate-800/40 pb-1">🍎 對手的堅盾劍怪 透過吃剩的東西回復了些許體力。</div></div>
         </div>
       </div>
     </section>
@@ -1324,8 +1661,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <h3 class="text-lg font-black text-white">確定要認輸並退出對戰嗎？</h3>
       <p class="text-xs text-slate-400">級別對戰認輸將會扣除對應積分。</p>
       <div class="flex gap-2">
-        <button onclick="document.getElementById('forfeit-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">繼續戰鬥</button>
-        <button onclick="app.executeForfeit()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-black text-white">確定投降</button>
+        <button onclick="document.getElementById('forfeit-modal').classList.add('hidden')" class="btn-glossy flex-1 py-2.5 rounded-xl bg-gradient-to-b from-slate-700 to-slate-800 border border-slate-600 text-xs font-bold text-slate-200">繼續戰鬥</button>
+        <button onclick="app.executeForfeit()" class="btn-glossy flex-1 py-2.5 rounded-xl bg-gradient-to-b from-rose-500 to-rose-700 border border-rose-300/50 text-xs font-black text-white">確定投降</button>
       </div>
     </div>
   </div>
@@ -1341,9 +1678,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <p id="result-desc" class="text-xs text-slate-300 leading-relaxed"></p>
       <div id="result-rank-box" class="p-3 rounded-2xl bg-slate-900/90 border border-amber-500/30 text-xs font-bold text-amber-200"></div>
       <div class="flex gap-2.5 pt-2">
-        <button onclick="app.goHome()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">返回大廳</button>
-        <button id="result-quick-rematch-btn" onclick="app.quickRematch()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-xs font-black text-white shadow-lg">⚡ 原班再戰</button>
-        <button id="result-rematch-btn" onclick="app.rematch()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs font-black text-white shadow-lg">重新選秀</button>
+        <button onclick="app.goHome()" class="btn-glossy flex-1 py-3 rounded-xl bg-gradient-to-b from-slate-700 to-slate-800 border border-slate-600 text-xs font-bold text-slate-200">返回大廳</button>
+        <button id="result-quick-rematch-btn" onclick="app.quickRematch()" class="btn-glossy flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-300/50 text-xs font-black text-white">⚡ 原班再戰</button>
+        <button id="result-rematch-btn" onclick="app.rematch()" class="btn-glossy flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 border border-cyan-300/50 text-xs font-black text-white">重新選秀</button>
       </div>
     </div>
   </div>
@@ -1363,8 +1700,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <textarea id="save-code-textarea" rows="4" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-400 outline-none text-[11px] font-mono text-slate-200 break-all" placeholder="點擊下方「匯出存檔」產生代碼，或貼上之前的存檔代碼後按「匯入還原」..." __gcruniqueid="3"></textarea>
       </div>
       <div class="flex gap-2">
-        <button onclick="app.exportSaveCode()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-black text-white transition active:scale-95">📤 產生並複製存檔</button>
-        <button onclick="app.importSaveCode()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition active:scale-95">📥 匯入還原進度</button>
+        <button onclick="app.exportSaveCode()" class="btn-glossy flex-1 py-2.5 rounded-xl bg-gradient-to-b from-indigo-500 to-indigo-700 border border-indigo-300/50 text-xs font-black text-white">📤 產生並複製存檔</button>
+        <button onclick="app.importSaveCode()" class="btn-glossy flex-1 py-2.5 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-700 border border-emerald-300/50 text-xs font-black text-white">📥 匯入還原進度</button>
       </div>
     </div>
   </div>
@@ -2118,7 +2455,11 @@ const sfx = {
     }
   },
   megaEvo() {
-    [440, 554, 659, 880].forEach((f, i) => setTimeout(() => this.playTone(f, 'triangle', 0.25, 0.15), i * 80));
+    [440, 523, 587, 659, 784, 880, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, 'triangle', 0.32, 0.14), i * 65));
+    setTimeout(() => {
+      this.playTone(1318, 'sine', 0.45, 0.18, 1568);
+      this.playTone(659, 'triangle', 0.4, 0.12, 880);
+    }, 460);
   },
   teraBurst() {
     [587, 740, 880, 1174].forEach((f, i) => setTimeout(() => this.playTone(f, 'sine', 0.28, 0.15), i * 75));
@@ -2171,10 +2512,15 @@ function renderPokemonSVG(id, isMega = false, flip = false) {
   const entry = OFFICIAL_ARTWORK_IDS[id];
   if (entry) {
     const dexId = (isMega && entry.mega) ? entry.mega : entry.normal;
-    const url = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexId}.png`;
-    const flipCls = flip ? 'scale-x-[-1]' : '';
-    const glowCls = isMega ? 'drop-shadow-[0_0_12px_rgba(251,146,60,0.85)]' : 'drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]';
-    return `<img src="${url}" alt="${id}" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none ${flipCls} ${glowCls}" onerror="this.onerror=null;this.outerHTML=renderFallbackSVG('${id}',${isMega},${flip});" />`;
+    // 採用 Pokémon HOME 高畫質 3D 建模透明背景渲染圖 (512×512 超銳利無鋸齒)
+    const home3dUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${dexId}.png`;
+    // 退回備援：Official Artwork
+    const fallbackUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexId}.png`;
+    const animCls = flip ? 'anim-breathe-e' : 'anim-breathe-p';
+    const glowCls = isMega
+      ? 'drop-shadow-[0_0_16px_rgba(251,146,60,0.85)]'
+      : 'drop-shadow-[0_12px_16px_rgba(0,0,0,0.58)]';
+    return `<img src="${home3dUrl}" alt="${id}" loading="lazy" class="w-full h-full object-contain pointer-events-none select-none ${animCls} ${glowCls}" style="transform-origin: bottom center;" onerror="if(this.src!=='${fallbackUrl}'){this.src='${fallbackUrl}';}else{this.onerror=null;this.outerHTML=renderFallbackSVG('${id}',${isMega},${flip});}" />`;
   }
   return renderFallbackSVG(id, isMega, flip);
 }
@@ -2494,6 +2840,7 @@ const vfxEngine = {
   bolts: [],
   beams: [],
   rings: [],
+  projectiles: [],
   running: false,
   init() {
     this.canvas = document.getElementById('vfx-canvas');
@@ -2521,15 +2868,70 @@ const vfxEngine = {
     const { width, height } = this.canvas;
     this.ctx.clearRect(0, 0, width, height);
 
+    // 繪製即時天氣環境視覺特效
+    const weather = app.state.battle ? app.state.battle.weather : null;
+    if (weather === 'sun' || weather === 'desolateLand') {
+      const grad = this.ctx.createRadialGradient(width * 0.5, 0, 20, width * 0.5, height * 0.4, width * 0.75);
+      grad.addColorStop(0, weather === 'desolateLand' ? 'rgba(249, 115, 22, 0.30)' : 'rgba(251, 191, 36, 0.22)');
+      grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      this.ctx.fillStyle = grad;
+      this.ctx.fillRect(0, 0, width, height);
+      if (Math.random() < 0.35) {
+        this.particles.push({
+          x: Math.random() * width, y: -10,
+          vx: (Math.random() - 0.5) * 0.6, vy: 1 + Math.random() * 1.5,
+          size: 2 + Math.random() * 3, color: '#fde047', alpha: 0.7, decay: 0.012
+        });
+      }
+    } else if (weather === 'sand') {
+      this.ctx.fillStyle = 'rgba(217, 119, 6, 0.12)';
+      this.ctx.fillRect(0, 0, width, height);
+      for (let i = 0; i < 2; i++) {
+        this.particles.push({
+          x: -10, y: Math.random() * height,
+          vx: 8 + Math.random() * 6, vy: 1 + Math.random() * 2,
+          size: 2 + Math.random() * 2.5, color: '#fcd34d', alpha: 0.65, decay: 0.016
+        });
+      }
+    } else if (weather === 'rain') {
+      this.ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
+      this.ctx.fillRect(0, 0, width, height);
+      this.ctx.save();
+      this.ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+      this.ctx.lineWidth = 1.5;
+      for (let i = 0; i < 6; i++) {
+        const rx = Math.random() * width;
+        const ry = Math.random() * height;
+        this.ctx.beginPath();
+        this.ctx.moveTo(rx, ry);
+        this.ctx.lineTo(rx - 6, ry + 18);
+        this.ctx.stroke();
+      }
+      this.ctx.restore();
+    } else if (weather === 'snow') {
+      this.ctx.fillStyle = 'rgba(224, 242, 254, 0.10)';
+      this.ctx.fillRect(0, 0, width, height);
+      if (Math.random() < 0.5) {
+        this.particles.push({
+          x: Math.random() * width, y: -10,
+          vx: -1 + Math.random() * 2, vy: 1.5 + Math.random() * 2,
+          size: 2.5 + Math.random() * 2.5, color: '#f0f9ff', alpha: 0.85, decay: 0.008
+        });
+      }
+    }
+
     for (let i = this.rings.length - 1; i >= 0; i--) {
       const r = this.rings[i];
       r.radius += r.speed;
-      r.alpha -= 0.035;
+      r.alpha -= 0.032;
       if (r.alpha <= 0 || r.radius <= 0) { this.rings.splice(i, 1); continue; }
       this.ctx.save();
+      this.ctx.globalCompositeOperation = 'lighter';
       this.ctx.beginPath();
       this.ctx.arc(r.x, r.y, Math.max(0.1, r.radius), 0, Math.PI * 2);
       this.ctx.strokeStyle = r.color;
+      this.ctx.shadowColor = r.color;
+      this.ctx.shadowBlur = 16;
       this.ctx.globalAlpha = Math.max(0, r.alpha);
       this.ctx.lineWidth = r.lineWidth || 4;
       this.ctx.stroke();
@@ -2538,35 +2940,42 @@ const vfxEngine = {
 
     for (let i = this.beams.length - 1; i >= 0; i--) {
       const b = this.beams[i];
-      b.alpha -= 0.045;
+      b.alpha -= 0.04;
       if (b.alpha <= 0) { this.beams.splice(i, 1); continue; }
       this.ctx.save();
+      this.ctx.globalCompositeOperation = 'lighter';
       this.ctx.globalAlpha = Math.max(0, b.alpha);
       this.ctx.lineCap = 'round';
+      this.ctx.shadowColor = b.color;
+      this.ctx.shadowBlur = 22;
       this.ctx.strokeStyle = b.color;
-      this.ctx.lineWidth = b.width;
+      this.ctx.lineWidth = b.width * 1.25;
       this.ctx.beginPath();
       this.ctx.moveTo(b.x1, b.y1);
       this.ctx.lineTo(b.x2, b.y2);
       this.ctx.stroke();
       this.ctx.strokeStyle = '#ffffff';
-      this.ctx.lineWidth = b.width * 0.4;
+      this.ctx.lineWidth = b.width * 0.42;
       this.ctx.stroke();
       this.ctx.restore();
     }
 
     for (let i = this.bolts.length - 1; i >= 0; i--) {
       const bolt = this.bolts[i];
-      bolt.alpha -= 0.06;
+      bolt.alpha -= 0.055;
       if (bolt.alpha <= 0) { this.bolts.splice(i, 1); continue; }
       this.ctx.save();
+      this.ctx.globalCompositeOperation = 'lighter';
       this.ctx.globalAlpha = Math.max(0, bolt.alpha);
       this.ctx.strokeStyle = '#fef08a';
-      this.ctx.shadowColor = '#eab308';
-      this.ctx.shadowBlur = 14;
-      this.ctx.lineWidth = 3.5;
+      this.ctx.shadowColor = '#facc15';
+      this.ctx.shadowBlur = 20;
+      this.ctx.lineWidth = 4;
       this.ctx.beginPath();
       bolt.points.forEach((pt, idx) => idx === 0 ? this.ctx.moveTo(pt.x, pt.y) : this.ctx.lineTo(pt.x, pt.y));
+      this.ctx.stroke();
+      this.ctx.strokeStyle = '#ffffff';
+      this.ctx.lineWidth = 1.6;
       this.ctx.stroke();
       this.ctx.restore();
     }
@@ -2576,15 +2985,55 @@ const vfxEngine = {
       p.x += p.vx;
       p.y += p.vy;
       p.vy += p.gravity || 0;
-      p.alpha -= p.decay || 0.028;
+      p.alpha -= p.decay || 0.025;
       if (p.alpha <= 0) { this.particles.splice(i, 1); continue; }
       this.ctx.save();
+      this.ctx.globalCompositeOperation = 'lighter';
       this.ctx.globalAlpha = Math.max(0, p.alpha);
-      this.ctx.fillStyle = p.color;
-      this.ctx.shadowColor = p.color;
-      this.ctx.shadowBlur = 8;
+      const grad = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(1, p.size));
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.45, p.color);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      this.ctx.fillStyle = grad;
       this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      this.ctx.arc(p.x, p.y, p.size * 1.15, 0, Math.PI * 2);
+      this.ctx.fill();
+      this.ctx.restore();
+    }
+
+    // 繪製遠距離能量彈／光波飛行特效（從攻擊方飛向對方）
+    for (let i = this.projectiles.length - 1; i >= 0; i--) {
+      const proj = this.projectiles[i];
+      proj.progress += proj.speed;
+      if (proj.progress >= 1) {
+        this.projectiles.splice(i, 1);
+        continue;
+      }
+      const x = proj.x1 + (proj.x2 - proj.x1) * proj.progress;
+      const y = proj.y1 + (proj.y2 - proj.y1) * proj.progress;
+
+      // 飛行尾跡粒子
+      this.particles.push({
+        x: x + (Math.random() - 0.5) * 10,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: (Math.random() - 0.5) * 1.5,
+        size: 3 + Math.random() * 4,
+        color: proj.color,
+        alpha: 0.9,
+        decay: 0.06
+      });
+
+      this.ctx.save();
+      this.ctx.beginPath();
+      this.ctx.arc(x, y, proj.radius, 0, Math.PI * 2);
+      this.ctx.fillStyle = proj.color;
+      this.ctx.shadowColor = proj.color;
+      this.ctx.shadowBlur = 22;
+      this.ctx.fill();
+      this.ctx.beginPath();
+      this.ctx.arc(x, y, proj.radius * 0.5, 0, Math.PI * 2);
+      this.ctx.fillStyle = '#ffffff';
       this.ctx.fill();
       this.ctx.restore();
     }
@@ -2616,7 +3065,31 @@ const app = {
     }
     this.updateHeaderAndHome();
     vfxEngine.init();
+    this.init3DStageTilt();
     this.checkAutoJoinRoom();
+  },
+
+  init3DStageTilt() {
+    const stage = document.getElementById('battle-stage');
+    const inner = document.getElementById('battle-stage-3d-inner');
+    if (!stage || !inner) return;
+    const applyTilt = (clientX, clientY) => {
+      const rect = stage.getBoundingClientRect();
+      const nx = (clientX - rect.left) / rect.width - 0.5;
+      const ny = (clientY - rect.top) / rect.height - 0.5;
+      const rotY = nx * 12;
+      const rotX = -ny * 9;
+      inner.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.03)`;
+    };
+    const resetTilt = () => {
+      inner.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    };
+    stage.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY));
+    stage.addEventListener('mouseleave', resetTilt);
+    stage.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchend', resetTilt);
   },
 
   loadSave() {
@@ -2649,6 +3122,29 @@ const app = {
         }
       }
     } catch (e) {}
+  },
+
+  handleBgPhotoUpload(event) {
+    try {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        const img = document.getElementById('battle-stage-photo');
+        if (img) {
+          img.src = dataUrl;
+          img.classList.remove('hidden');
+        }
+        try {
+          localStorage.setItem('pkmn_champions_bg_photo', dataUrl);
+        } catch (err) {}
+        this.showToast('🖼️ 已成功更換對戰舞台背景！');
+      };
+      reader.readAsDataURL(file);
+    } catch (e) {
+      this.showToast('⚠️ 讀取圖片失敗，請換一張照片再試');
+    }
   },
 
   checkAutoJoinRoom() {
@@ -3156,6 +3652,44 @@ const app = {
     }
   },
 
+  handlePvpMessage(msg) {
+    if (!msg || !msg.type) return;
+    const statusBar = document.getElementById('pvp-status-bar');
+
+    if (msg.type === 'HELLO_ROSTER') {
+      this.pvp.opponentName = msg.name || '聯機對手';
+      this.pvp.opponentVersion = msg.version || '未知舊版';
+      this.pvp.opponentRoster = Array.isArray(msg.roster) ? msg.roster : this.state.roster;
+      if (statusBar) statusBar.textContent = `🎉 已與「${this.pvp.opponentName}」連線成功！正在進入選秀...`;
+      this.startPvpTeamPreview();
+      return;
+    }
+
+    if (msg.type === 'PREVIEW_READY') {
+      this.pvp.opponentPreviewPicks = Array.isArray(msg.picks) ? msg.picks : [0, 1, 2];
+      this.tryLaunchPvpBattle();
+      return;
+    }
+
+    if (msg.type === 'TURN_ACTION') {
+      this.pvp.opponentTurnAction = msg.action;
+      this.tryResolvePvpTurn();
+      return;
+    }
+
+    if (msg.type === 'FORCED_SWITCH') {
+      if (typeof msg.switchIdx === 'number') {
+        this.executeEnemySwitch(msg.switchIdx);
+      }
+      return;
+    }
+
+    if (msg.type === 'FORFEIT') {
+      this.logMsg(`🏳️ 對手「${this.pvp.opponentName}」已投降！`, 'text-amber-300 font-black');
+      this.finishBattle(true);
+    }
+  },
+
   startPvpTeamPreview() {
     this.state.previewMode = 'pvp';
     this.state.previewSelected = [];
@@ -3344,9 +3878,15 @@ const app = {
   triggerEntryAbilities(mon, isPlayer) {
     const b = this.state.battle;
     if (!b) return;
-    if (mon.ability === '揚沙' && b.weather !== 'sand') {
+    if (mon.ability === '揚沙' && b.weather !== 'sand' && b.weather !== 'desolateLand') {
       b.weather = 'sand';
       this.logMsg(`🌪️ ${isPlayer ? '' : '對手的 '}${mon.name} 的特性「揚沙」捲起了猛烈沙暴！`, 'text-amber-300');
+    } else if (mon.ability === '日照' && b.weather !== 'sun' && b.weather !== 'desolateLand') {
+      b.weather = 'sun';
+      this.logMsg(`☀️ ${isPlayer ? '' : '對手的 '}${mon.name} 的特性「日照」讓陽光變得非常刺眼！`, 'text-amber-300 font-bold');
+    } else if (mon.ability === '終結之地') {
+      b.weather = 'desolateLand';
+      this.logMsg(`🔥 ${isPlayer ? '' : '對手的 '}${mon.name} 的特性「終結之地」使陽光強到極點！水屬性攻擊將會蒸發！`, 'text-orange-400 font-black');
     }
   },
 
@@ -3367,9 +3907,16 @@ const app = {
 
     document.getElementById('battle-turn-label').textContent = `TURN ${b.turn}`;
     const weatherEl = document.getElementById('battle-weather-badge');
-    if (b.weather === 'sand') {
-      weatherEl.classList.remove('hidden');
-      weatherEl.textContent = '🌪️ 沙暴中';
+    const weatherMap = {
+      sand: { text: '🌪️ 沙暴中', cls: 'px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold' },
+      sun: { text: '☀️ 大晴天', cls: 'px-2 py-0.5 rounded-md bg-orange-500/25 border border-orange-400/50 text-orange-200 font-bold' },
+      desolateLand: { text: '🔥 終結之地 (烈日)', cls: 'px-2 py-0.5 rounded-md bg-red-600/35 border border-orange-400/70 text-amber-200 font-black' },
+      rain: { text: '⛈️ 暴雨中', cls: 'px-2 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold' },
+      snow: { text: '❄️ 降雪中', cls: 'px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-300/50 text-cyan-100 font-bold' }
+    };
+    if (b.weather && weatherMap[b.weather]) {
+      weatherEl.className = weatherMap[b.weather].cls;
+      weatherEl.textContent = weatherMap[b.weather].text;
     } else {
       weatherEl.classList.add('hidden');
     }
@@ -3450,10 +3997,10 @@ const app = {
 
       return `
         <button onclick="app.handlePlayerMove(${idx})" ${disabled ? 'disabled' : ''}
-          class="p-2.5 rounded-xl bg-slate-900/95 hover:bg-slate-800 disabled:opacity-45 border border-slate-700/90 hover:border-cyan-400/70 text-left transition active:scale-[0.98] flex flex-col justify-between">
+          class="btn-move-card p-2.5 rounded-xl disabled:opacity-45 text-left flex flex-col justify-between">
           <div class="flex items-center justify-between gap-1">
             <span class="font-black text-xs sm:text-sm text-white truncate">${m.name}</span>
-            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 ${tc.bg}">${tc.name}</span>
+            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold shrink-0 ${tc.bg} shadow-sm">${tc.name}</span>
           </div>
           <div class="flex items-center justify-between mt-1 text-[10px] text-slate-400">
             <span>${m.cat === 'phys' ? '物理' : m.cat === 'spec' ? '特殊' : '變化'} ${m.power > 0 ? `• 威力 ${m.power}` : ''}</span>
@@ -3605,7 +4152,20 @@ const app = {
     mon.stats = { ...mon.mega.stats };
     sfx.megaEvo();
     this.spawnVFX('mega', isPlayer);
-    this.showCutin('MEGA EVOLUTION', mon.name);
+    const flash = document.getElementById('mega-flash-overlay');
+    if (flash) {
+      flash.classList.remove('hidden', 'anim-mega-flash');
+      void flash.offsetWidth;
+      flash.classList.add('anim-mega-flash');
+      setTimeout(() => flash.classList.add('hidden'), 1250);
+    }
+    const stage = document.getElementById('battle-stage');
+    if (stage) {
+      stage.classList.remove('anim-shake');
+      void stage.offsetWidth;
+      stage.classList.add('anim-shake');
+    }
+    this.showCutin('🌈 MEGA EVOLUTION 🌈', mon.name);
     this.logMsg(`🧬 ${isPlayer ? '我方' : '對手的'}的進化石散發七彩光芒！超進化為 ${mon.name}！`, 'text-amber-300 font-black');
     this.triggerEntryAbilities(mon, isPlayer);
   },
@@ -3647,7 +4207,7 @@ const app = {
       }
       b.playerSpecialIntent = null;
       this.renderBattleUI();
-      await this.sleep(650);
+      await this.sleep(1150);
     }
 
     if (!b.enemySpecialUsed) {
@@ -3655,7 +4215,7 @@ const app = {
         b.enemySpecialUsed = true;
         this.applyMegaEvolution(eMon, false);
         this.renderBattleUI();
-        await this.sleep(650);
+        await this.sleep(1150);
       } else if (!eMon.isTera && eMon.currentHp < eMon.maxHp * 0.75 && Math.random() < 0.45) {
         b.enemySpecialUsed = true;
         eMon.isTera = true;
@@ -3850,7 +4410,7 @@ const app = {
     this._cutinTimer = setTimeout(() => banner.classList.add('hidden'), 1350 / this.state.battleSpeed);
   },
 
-  spawnVFX(moveType, isPlayer, cat = 'spec') {
+  spawnVFX(moveType, isPlayer, cat = 'spec', moveName = '') {
     const canvas = vfxEngine.canvas;
     if (!canvas) return;
     const w = canvas.width;
@@ -3860,7 +4420,61 @@ const app = {
 
     if (moveType === 'mega' || moveType === 'tera') {
       const target = isPlayer ? src : dst;
-      const color = moveType === 'mega' ? '#fb923c' : '#22d3ee';
+      if (moveType === 'mega') {
+        const trainerOrigin = isPlayer ? { x: w * 0.04, y: h * 0.92 } : { x: w * 0.96, y: h * 0.08 };
+        const rainbow = ['#fb923c', '#facc15', '#34d399', '#38bdf8', '#a855f7', '#ec4899'];
+
+        // 1. 《Pokémon Let's Go!》經典彩虹連結光束
+        vfxEngine.beams.push({ x1: trainerOrigin.x, y1: trainerOrigin.y, x2: target.x, y2: target.y, width: 20, color: '#ec4899', alpha: 0.95 });
+        vfxEngine.beams.push({ x1: trainerOrigin.x, y1: trainerOrigin.y, x2: target.x, y2: target.y, width: 10, color: '#38bdf8', alpha: 0.95 });
+
+        // 2. 慢動作：虹色星光向內匯聚，凝聚成耀眼的純白「進化之繭」
+        setTimeout(() => {
+          vfxEngine.rings.push({ x: target.x, y: target.y, radius: 74, speed: -1.35, alpha: 1, color: '#ffffff', lineWidth: 10 });
+          vfxEngine.rings.push({ x: target.x, y: target.y, radius: 60, speed: -1.1, alpha: 0.95, color: '#ec4899', lineWidth: 6 });
+          vfxEngine.rings.push({ x: target.x, y: target.y, radius: 48, speed: -0.9, alpha: 0.9,  color: '#38bdf8', lineWidth: 5 });
+          for (let i = 0; i < 32; i++) {
+            const ang = (Math.PI * 2 * i) / 32;
+            const dist = 76 + Math.random() * 34;
+            vfxEngine.particles.push({
+              x: target.x + Math.cos(ang) * dist,
+              y: target.y + Math.sin(ang) * dist,
+              vx: -Math.cos(ang) * 2.0, vy: -Math.sin(ang) * 2.0,
+              size: 4.5 + Math.random() * 4,
+              color: i % 3 === 0 ? '#ffffff' : rainbow[i % rainbow.length], alpha: 0.95, decay: 0.022
+            });
+          }
+        }, 220);
+
+        // 3. 破繭瞬間：十字星芒大爆發 (Cross-Flare) + 七彩光環 + 虹色星海
+        setTimeout(() => {
+          vfxEngine.beams.push({ x1: target.x - 140, y1: target.y, x2: target.x + 140, y2: target.y, width: 16, color: '#ffffff', alpha: 1 });
+          vfxEngine.beams.push({ x1: target.x, y1: target.y - 120, x2: target.x, y2: target.y + 120, width: 16, color: '#fef08a', alpha: 1 });
+          vfxEngine.beams.push({ x1: target.x - 95, y1: target.y - 95, x2: target.x + 95, y2: target.y + 95, width: 10, color: '#38bdf8', alpha: 0.95 });
+          vfxEngine.beams.push({ x1: target.x + 95, y1: target.y - 95, x2: target.x - 95, y2: target.y + 95, width: 10, color: '#ec4899', alpha: 0.95 });
+          rainbow.forEach((c, idx) => {
+            setTimeout(() => {
+              vfxEngine.rings.push({
+                x: target.x, y: target.y, radius: 12,
+                speed: 5.2 + idx * 0.85, alpha: 1, color: c, lineWidth: 7
+              });
+            }, idx * 65);
+          });
+          // 華麗七彩光芒粒子大爆發
+          for (let i = 0; i < 96; i++) {
+            const ang = (Math.PI * 2 * i) / 96 + Math.random() * 0.12;
+            const spd = 2.8 + Math.random() * 8.5;
+            const col = i % 4 === 0 ? '#ffffff' : rainbow[i % rainbow.length];
+            vfxEngine.particles.push({
+              x: target.x, y: target.y,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8,
+              size: 3.5 + Math.random() * 6, color: col, alpha: 1, decay: 0.013 + Math.random() * 0.008
+            });
+          }
+        }, 780);
+        return;
+      }
+      const color = '#22d3ee';
       vfxEngine.rings.push({ x: target.x, y: target.y, radius: 12, speed: 6, alpha: 1, color, lineWidth: 5 });
       for (let i = 0; i < 36; i++) {
         const ang = (Math.PI * 2 * i) / 36;
@@ -3876,54 +4490,278 @@ const app = {
     const color = TYPE_COLORS[moveType]?.hex || '#38bdf8';
 
     if (moveType === 'electric') {
-      for (let b = 0; b < 3; b++) {
-        const pts = [{ x: dst.x + (Math.random() - 0.5) * 40, y: 0 }];
-        for (let step = 1; step <= 6; step++) {
+      for (let b = 0; b < 4; b++) {
+        const pts = [{ x: dst.x + (Math.random() - 0.5) * 60, y: 0 }];
+        for (let step = 1; step <= 7; step++) {
           pts.push({
-            x: dst.x + (Math.random() - 0.5) * 45,
-            y: (dst.y / 6) * step
+            x: dst.x + (Math.random() - 0.5) * 55,
+            y: (dst.y / 7) * step
           });
         }
         vfxEngine.bolts.push({ points: pts, alpha: 1 });
       }
-    }
-
-    if (cat === 'spec') {
-      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 14, color, alpha: 0.95 });
-    }
-
-    // 專屬屬性粒子與特效表現
-    if (moveType === 'fire') {
-      // 烈焰火柱向上竄升
-      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 6, alpha: 1, color: '#f97316', lineWidth: 5 });
-      for (let i = 0; i < 42; i++) {
+      // 額外貫穿對手的電弧光束
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 10, color: '#facc15', alpha: 1 });
+      for (let i = 0; i < 36; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 7;
         vfxEngine.particles.push({
-          x: dst.x + (Math.random() - 0.5) * 60,
-          y: dst.y + (Math.random() - 0.5) * 24,
-          vx: (Math.random() - 0.5) * 3.5,
-          vy: -2.5 - Math.random() * 6,
-          gravity: -0.08,
-          size: 4 + Math.random() * 6,
-          color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#ef4444'),
-          alpha: 1,
-          decay: 0.026 + Math.random() * 0.015
+          x: dst.x, y: dst.y,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          size: 2.5 + Math.random() * 4,
+          color: i % 2 === 0 ? '#fef08a' : '#facc15',
+          alpha: 1, decay: 0.032
         });
       }
       return;
     }
 
+    // 專屬屬性粒子與特效表現
+    if (moveType === 'fire') {
+      // 全部火系招式皆採用更細緻的《Pokémon Champions》競技場專屬分招演出
+      if (moveName === '大字爆炎') {
+        // 巨大燃燒「大」字烈焰陣 + 爆裂火海
+        const drawDaiFlame = (cx, cy, size, col, width) => {
+          vfxEngine.beams.push({ x1: cx - size, y1: cy - size * 0.25, x2: cx + size, y2: cy - size * 0.25, width, color: col, alpha: 1 });
+          vfxEngine.beams.push({ x1: cx, y1: cy - size * 0.95, x2: cx, y2: cy + size * 0.1, width, color: col, alpha: 1 });
+          vfxEngine.beams.push({ x1: cx, y1: cy - size * 0.1, x2: cx - size * 0.8, y2: cy + size * 0.85, width, color: col, alpha: 1 });
+          vfxEngine.beams.push({ x1: cx, y1: cy - size * 0.1, x2: cx + size * 0.8, y2: cy + size * 0.85, width, color: col, alpha: 1 });
+        };
+        vfxEngine.projectiles.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, radius: 14, speed: 0.09, progress: 0, color: '#f97316' });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 14, color: '#f97316', alpha: 0.85 });
+        setTimeout(() => {
+          drawDaiFlame(dst.x, dst.y, 60, '#991b1b', 28);
+          drawDaiFlame(dst.x, dst.y, 58, '#dc2626', 20);
+          drawDaiFlame(dst.x, dst.y, 56, '#f97316', 12);
+          drawDaiFlame(dst.x, dst.y, 54, '#fef08a', 5);
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 14, speed: 7.5, alpha: 1, color: '#ef4444', lineWidth: 7 });
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 8,  speed: 5.0, alpha: 1, color: '#fef08a', lineWidth: 4 });
+          for (let i = 0; i < 64; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 2.5 + Math.random() * 8.5;
+            vfxEngine.particles.push({
+              x: dst.x + (Math.random() - 0.5) * 48,
+              y: dst.y + (Math.random() - 0.5) * 48,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
+              gravity: -0.06, size: 5 + Math.random() * 9,
+              color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626'),
+              alpha: 1, decay: 0.024 + Math.random() * 0.012
+            });
+          }
+        }, 160);
+        return;
+      }
+
+      if (moveName === '火焰球') {
+        // 閃焰王牌專屬：先在腳邊凝聚燃燒火球，再高速射向對手炸開火環
+        vfxEngine.rings.push({ x: src.x, y: src.y + 8, radius: 6, speed: 3.5, alpha: 0.95, color: '#f97316', lineWidth: 4 });
+        setTimeout(() => {
+          vfxEngine.projectiles.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, radius: 18, speed: 0.075, progress: 0, color: '#f97316' });
+          vfxEngine.projectiles.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, radius: 10, speed: 0.075, progress: 0, color: '#fef08a' });
+        }, 90);
+        setTimeout(() => {
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 12, speed: 9.0, alpha: 1, color: '#dc2626', lineWidth: 8 });
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6,  speed: 6.2, alpha: 1, color: '#fef08a', lineWidth: 4 });
+          for (let i = 0; i < 60; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 3 + Math.random() * 9.5;
+            vfxEngine.particles.push({
+              x: dst.x, y: dst.y,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+              gravity: 0.08, size: 4 + Math.random() * 8,
+              color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626'),
+              alpha: 1, decay: 0.025 + Math.random() * 0.012
+            });
+          }
+        }, 280);
+        return;
+      }
+
+      if (moveName === '鬼火') {
+        // 3 顆幽藍／紫焰鬼火靈球盤旋飛向對手並燃起灼傷火環
+        for (let k = 0; k < 3; k++) {
+          setTimeout(() => {
+            vfxEngine.projectiles.push({
+              x1: src.x + (k - 1) * 22, y1: src.y - k * 12,
+              x2: dst.x + (k - 1) * 14, y2: dst.y + (k - 1) * 8,
+              radius: 10, speed: 0.055, progress: 0,
+              color: k % 2 === 0 ? '#38bdf8' : '#a855f7'
+            });
+          }, k * 90);
+        }
+        setTimeout(() => {
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 5.5, alpha: 1, color: '#38bdf8', lineWidth: 5 });
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6,  speed: 3.8, alpha: 1, color: '#f97316', lineWidth: 3 });
+          for (let i = 0; i < 36; i++) {
+            const ang = (Math.PI * 2 * i) / 36;
+            const spd = 2 + Math.random() * 5.5;
+            vfxEngine.particles.push({
+              x: dst.x, y: dst.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2,
+              gravity: -0.05, size: 4 + Math.random() * 6,
+              color: i % 2 === 0 ? '#38bdf8' : '#a855f7', alpha: 1, decay: 0.028
+            });
+          }
+        }, 280);
+        return;
+      }
+
+      if (moveName === '火之舞' || moveName === '魔法火焰') {
+        const isMystic = moveName === '魔法火焰';
+        const cMain = isMystic ? '#ec4899' : '#f97316';
+        const cCore = isMystic ? '#fde047' : '#fef08a';
+        const steps = 14;
+        for (let s = 0; s < steps; s++) {
+          setTimeout(() => {
+            const t = s / (steps - 1);
+            const fx = src.x + (dst.x - src.x) * t;
+            const fy = src.y + (dst.y - src.y) * t + Math.sin(t * Math.PI * 4) * 18;
+            for (let j = 0; j < 5; j++) {
+              vfxEngine.particles.push({
+                x: fx + (Math.random() - 0.5) * 16,
+                y: fy + (Math.random() - 0.5) * 16,
+                vx: (Math.random() - 0.5) * 2.2, vy: -1.5 - Math.random() * 2.5,
+                gravity: -0.04, size: 5 + Math.random() * 8,
+                color: j % 2 === 0 ? cCore : cMain,
+                alpha: 0.96, decay: 0.028
+              });
+            }
+          }, s * 22);
+        }
+        setTimeout(() => {
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 6.2, alpha: 1, color: cMain, lineWidth: 5 });
+          vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 5,  speed: 4.0, alpha: 1, color: cCore, lineWidth: 3 });
+        }, 220);
+        return;
+      }
+
+      if (moveName === '噴火' || moveName === '過熱') {
+        // 多股高壓熔岩火柱從對手腳下與周圍同時爆裂升空
+        const pillars = [-42, -16, 12, 38];
+        pillars.forEach((offset, idx) => {
+          setTimeout(() => {
+            vfxEngine.beams.push({ x1: dst.x + offset, y1: dst.y + 42, x2: dst.x + offset, y2: dst.y - 68, width: 22, color: '#dc2626', alpha: 0.92 });
+            vfxEngine.beams.push({ x1: dst.x + offset, y1: dst.y + 42, x2: dst.x + offset, y2: dst.y - 64, width: 10, color: '#fef08a', alpha: 1 });
+          }, idx * 45);
+        });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y + 20, radius: 14, speed: 8.5, alpha: 1, color: '#f97316', lineWidth: 7 });
+        for (let i = 0; i < 64; i++) {
+          const ang = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
+          const spd = 3 + Math.random() * 9;
+          vfxEngine.particles.push({
+            x: dst.x + (Math.random() - 0.5) * 70,
+            y: dst.y + 20,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            gravity: 0.12, size: 5 + Math.random() * 9,
+            color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626'),
+            alpha: 1, decay: 0.022 + Math.random() * 0.012
+          });
+        }
+        return;
+      }
+
+      if (cat === 'phys') {
+        // 閃焰衝鋒 / 高溫重壓 / V熱焰 / 火焰拳 / 火焰牙：熾焰交叉斬擊 + 雙層爆炸火環
+        vfxEngine.beams.push({ x1: dst.x - 56, y1: dst.y - 42, x2: dst.x + 56, y2: dst.y + 42, width: 16, color: '#dc2626', alpha: 0.98 });
+        vfxEngine.beams.push({ x1: dst.x + 56, y1: dst.y - 42, x2: dst.x - 56, y2: dst.y + 42, width: 16, color: '#f97316', alpha: 0.95 });
+        vfxEngine.beams.push({ x1: dst.x - 42, y1: dst.y,      x2: dst.x + 42, y2: dst.y,      width: 7,  color: '#fef08a', alpha: 1 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 12, speed: 8.6, alpha: 1, color: '#ef4444', lineWidth: 7 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6,  speed: 5.8, alpha: 1, color: '#fef08a', lineWidth: 4 });
+        for (let i = 0; i < 54; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 3 + Math.random() * 8.8;
+          vfxEngine.particles.push({
+            x: dst.x, y: dst.y,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
+            gravity: -0.06, size: 4 + Math.random() * 9,
+            color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626'),
+            alpha: 1, decay: 0.025 + Math.random() * 0.014
+          });
+        }
+        return;
+      }
+
+      // 噴射火焰：三層高壓烈焰光柱 + 螺旋翻滾火龍捲 + 爆裂熱浪
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 32, color: '#991b1b', alpha: 0.85 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 22, color: '#dc2626', alpha: 0.92 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 14, color: '#f97316', alpha: 0.98 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 6,  color: '#fef08a', alpha: 1 });
+
+      const steps = 18;
+      for (let s = 0; s < steps; s++) {
+        setTimeout(() => {
+          const t = s / (steps - 1);
+          const fx = src.x + (dst.x - src.x) * t;
+          const fy = src.y + (dst.y - src.y) * t + Math.sin(t * Math.PI * 5) * 10;
+          for (let j = 0; j < 8; j++) {
+            vfxEngine.particles.push({
+              x: fx + (Math.random() - 0.5) * (10 + t * 26),
+              y: fy + (Math.random() - 0.5) * (10 + t * 26),
+              vx: (dst.x - src.x) * 0.016 + (Math.random() - 0.5) * 3.2,
+              vy: (dst.y - src.y) * 0.016 + (Math.random() - 0.5) * 3.2 - 0.8,
+              gravity: -0.05,
+              size: 6 + Math.random() * 12,
+              color: j % 3 === 0 ? '#fef08a' : (j % 2 === 0 ? '#f97316' : '#dc2626'),
+              alpha: 0.98,
+              decay: 0.03 + Math.random() * 0.014
+            });
+          }
+        }, s * 20);
+      }
+
+      setTimeout(() => {
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 7.8, alpha: 1, color: '#ef4444', lineWidth: 7 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6,  speed: 5.4, alpha: 1, color: '#f97316', lineWidth: 5 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 2,  speed: 3.6, alpha: 1, color: '#fef08a', lineWidth: 3 });
+        for (let i = 0; i < 52; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2.5 + Math.random() * 7.8;
+          vfxEngine.particles.push({
+            x: dst.x + (Math.random() - 0.5) * 42,
+            y: dst.y + (Math.random() - 0.5) * 26,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.5,
+            gravity: -0.07,
+            size: 4 + Math.random() * 8,
+            color: i % 3 === 0 ? '#fef08a' : (i % 2 === 0 ? '#f97316' : '#dc2626'),
+            alpha: 1,
+            decay: 0.024 + Math.random() * 0.014
+          });
+        }
+      }, 210);
+      return;
+    }
+
     if (moveType === 'water') {
-      // 巨浪漣漪與噴濺水花
-      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 8, speed: 6.5, alpha: 1, color: '#38bdf8', lineWidth: 6 });
-      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 2, speed: 4.5, alpha: 0.9, color: '#bae6fd', lineWidth: 3 });
-      for (let i = 0; i < 38; i++) {
+      if (moveName === '飛水手裏劍') {
+        // 甲賀忍蛙專屬：連射 3 枚高速旋轉的半透明水藍手裏劍！
+        for (let k = 0; k < 3; k++) {
+          setTimeout(() => {
+            vfxEngine.projectiles.push({
+              x1: src.x, y1: src.y + (k - 1) * 14,
+              x2: dst.x, y2: dst.y + (k - 1) * 8,
+              radius: 9, speed: 0.11, progress: 0, color: '#38bdf8'
+            });
+            vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6, speed: 6.5, alpha: 0.9, color: '#bae6fd', lineWidth: 3 });
+          }, k * 75);
+        }
+        return;
+      }
+      // 水砲 / 衝浪 / 熱水 / 水之波動：三層高壓水柱 + 巨浪雙層漣漪 + 飛濺水花
+      if (cat === 'spec') {
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 26, color: '#0369a1', alpha: 0.85 });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 16, color: '#38bdf8', alpha: 0.95 });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 6,  color: '#e0f2fe', alpha: 1 });
+      }
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 8, speed: 8.2, alpha: 1, color: '#38bdf8', lineWidth: 6 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 2, speed: 5.4, alpha: 0.95, color: '#bae6fd', lineWidth: 3.5 });
+      for (let i = 0; i < 52; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 2.5 + Math.random() * 6;
+        const spd = 2.5 + Math.random() * 7.8;
         vfxEngine.particles.push({
           x: dst.x, y: dst.y,
-          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2.5,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2.6,
           gravity: 0.25,
-          size: 2.5 + Math.random() * 4.5,
+          size: 3 + Math.random() * 5.5,
           color: i % 3 === 0 ? '#e0f2fe' : '#0284c7',
           alpha: 1, decay: 0.024
         });
@@ -3932,21 +4770,134 @@ const app = {
     }
 
     if (moveType === 'ice') {
-      // 極寒冰晶爆發
-      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 12, speed: 5, alpha: 1, color: '#67e8f9', lineWidth: 4 });
-      for (let i = 0; i < 34; i++) {
-        const ang = (Math.PI * 2 * i) / 34;
-        const spd = 2 + Math.random() * 6;
+      // 冰凍光束 / 暴風雪 / 冰柱墜擊：極寒多層光束 + 鑽石冰晶爆裂
+      if (cat === 'spec') {
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 22, color: '#0891b2', alpha: 0.85 });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 12, color: '#67e8f9', alpha: 0.95 });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 4,  color: '#ffffff', alpha: 1 });
+      }
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 12, speed: 6.2, alpha: 1, color: '#67e8f9', lineWidth: 5 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 4,  speed: 4.0, alpha: 0.9, color: '#cffafe', lineWidth: 3 });
+      for (let i = 0; i < 46; i++) {
+        const ang = (Math.PI * 2 * i) / 46;
+        const spd = 2.8 + Math.random() * 7.2;
         vfxEngine.particles.push({
           x: dst.x, y: dst.y,
           vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-          gravity: 0.05,
-          size: 3 + Math.random() * 5,
-          color: i % 2 === 0 ? '#cffafe' : '#22d3ee',
+          gravity: 0.04,
+          size: 3.5 + Math.random() * 6,
+          color: i % 2 === 0 ? '#cffafe' : '#06b6d4',
           alpha: 1, decay: 0.022
         });
       }
       return;
+    }
+
+    if (moveType === 'dragon') {
+      if (moveName === '流星群') {
+        // 毀滅性金色／靛紫流星雨從天而降轟炸對手！
+        for (let m = 0; m < 6; m++) {
+          setTimeout(() => {
+            const ox = (Math.random() - 0.5) * 90;
+            vfxEngine.beams.push({ x1: dst.x + ox - 55, y1: 0, x2: dst.x + ox, y2: dst.y + 10, width: 16, color: '#6366f1', alpha: 0.95 });
+            vfxEngine.beams.push({ x1: dst.x + ox - 55, y1: 0, x2: dst.x + ox, y2: dst.y + 10, width: 6,  color: '#fef08a', alpha: 1 });
+            vfxEngine.rings.push({ x: dst.x + ox, y: dst.y + 10, radius: 8, speed: 6.5, alpha: 0.95, color: '#818cf8', lineWidth: 4 });
+          }, m * 55);
+        }
+        return;
+      }
+      // 龍爪 / 逆鱗 / 巨劍突擊：紫靛雙層龍氣撕裂
+      if (cat === 'spec') {
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 22, color: '#4338ca', alpha: 0.9 });
+        vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 9,  color: '#a5b4fc', alpha: 1 });
+      } else {
+        vfxEngine.beams.push({ x1: dst.x - 56, y1: dst.y - 40, x2: dst.x + 56, y2: dst.y + 40, width: 16, color: '#4f46e5', alpha: 0.95 });
+        vfxEngine.beams.push({ x1: dst.x + 56, y1: dst.y - 40, x2: dst.x - 56, y2: dst.y + 40, width: 10, color: '#a5b4fc', alpha: 1 });
+      }
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 7.8, alpha: 1, color: '#818cf8', lineWidth: 6 });
+      for (let i = 0; i < 48; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.8 + Math.random() * 8.5;
+        vfxEngine.particles.push({
+          x: dst.x, y: dst.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          size: 3.5 + Math.random() * 6, color: i % 2 === 0 ? '#a5b4fc' : '#4f46e5', alpha: 1, decay: 0.025
+        });
+      }
+      return;
+    }
+
+    if (moveName === '淘金潮') {
+      // 賽富豪專屬：漫天飛舞的黃金金幣風暴！
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 24, color: '#ca8a04', alpha: 0.9 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 10, color: '#fef08a', alpha: 1 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 8.5, alpha: 1, color: '#facc15', lineWidth: 6 });
+      for (let i = 0; i < 64; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 3 + Math.random() * 9.5;
+        vfxEngine.particles.push({
+          x: dst.x, y: dst.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
+          gravity: 0.12, size: 4 + Math.random() * 5,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#fef08a' : '#eab308'),
+          alpha: 1, decay: 0.022
+        });
+      }
+      return;
+    }
+
+    if (moveName === '畫龍點睛') {
+      // 烈空坐專屬：翠綠 × 金色螺旋氣流俯衝貫穿！
+      vfxEngine.beams.push({ x1: src.x, y1: src.y - 40, x2: dst.x, y2: dst.y, width: 30, color: '#059669', alpha: 0.9 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y - 40, x2: dst.x, y2: dst.y, width: 14, color: '#34d399', alpha: 0.95 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y - 40, x2: dst.x, y2: dst.y, width: 6,  color: '#fef08a', alpha: 1 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 12, speed: 9.0, alpha: 1, color: '#34d399', lineWidth: 7 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 6,  speed: 6.2, alpha: 1, color: '#fef08a', lineWidth: 4 });
+      return;
+    }
+
+    // 「彈 / 球 / 炸彈」類招式專屬：《Pokémon Champions》聚氣 → 高速飛行 → 命中爆裂
+    if (['波導彈', '暗影球', '能量球', '污泥炸彈', '真氣彈', '種子炸彈'].includes(moveName)) {
+      const ballCfg = {
+        '波導彈':   { outer: '#0ea5e9', mid: '#38bdf8', core: '#e0f2fe', r: 28 },
+        '暗影球':   { outer: '#4c1d95', mid: '#9333ea', core: '#1e1b4b', r: 30 },
+        '能量球':   { outer: '#059669', mid: '#34d399', core: '#ecfdf5', r: 28 },
+        '污泥炸彈': { outer: '#581c87', mid: '#a855f7', core: '#e9d5ff', r: 27 },
+        '真氣彈':   { outer: '#c2410c', mid: '#f97316', core: '#fef08a', r: 32 },
+        '種子炸彈': { outer: '#15803d', mid: '#4ade80', core: '#fef9c3', r: 26 }
+      }[moveName] || { outer: color, mid: color, core: '#ffffff', r: 28 };
+
+      // 1. 身前蓄力光環
+      vfxEngine.rings.push({ x: src.x, y: src.y, radius: 10, speed: 4.5, alpha: 1, color: ballCfg.mid, lineWidth: 5 });
+      vfxEngine.rings.push({ x: src.x, y: src.y, radius: 34, speed: -2.0, alpha: 0.9, color: ballCfg.outer, lineWidth: 4 });
+
+      // 2. 單一大顆發光能量波緩慢清晰地飛射
+      setTimeout(() => {
+        vfxEngine.projectiles.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, radius: ballCfg.r, speed: 0.042, progress: 0, color: ballCfg.mid });
+      }, 110);
+
+      // 3. 命中多層爆裂衝擊波與四散粒子
+      setTimeout(() => {
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 14, speed: 8.8, alpha: 1, color: ballCfg.outer, lineWidth: 8 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 8,  speed: 6.0, alpha: 1, color: ballCfg.mid,   lineWidth: 5 });
+        vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 3,  speed: 3.8, alpha: 1, color: '#ffffff',     lineWidth: 3 });
+        for (let i = 0; i < 48; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2.6 + Math.random() * 8.6;
+          vfxEngine.particles.push({
+            x: dst.x, y: dst.y,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            gravity: moveName === '污泥炸彈' ? 0.16 : 0,
+            size: 3.5 + Math.random() * 6.5,
+            color: i % 3 === 0 ? ballCfg.core : (i % 2 === 0 ? ballCfg.mid : ballCfg.outer),
+            alpha: 1, decay: 0.024 + Math.random() * 0.012
+          });
+        }
+      }, 500);
+      return;
+    }
+
+    if (cat === 'spec') {
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 22, color, alpha: 0.9 });
+      vfxEngine.beams.push({ x1: src.x, y1: src.y, x2: dst.x, y2: dst.y, width: 8,  color: '#ffffff', alpha: 1 });
     }
 
     if (moveType === 'grass') {
@@ -4006,80 +4957,129 @@ const app = {
     }
 
     if (moveType === 'fighting' || moveType === 'steel' || moveType === 'rock' || moveType === 'ground') {
-      // 衝擊斬擊與火花碎石
-      vfxEngine.beams.push({ x1: dst.x - 45, y1: dst.y - 35, x2: dst.x + 45, y2: dst.y + 35, width: 7, color: '#fef08a', alpha: 0.95 });
-      vfxEngine.beams.push({ x1: dst.x + 45, y1: dst.y - 35, x2: dst.x - 45, y2: dst.y + 35, width: 7, color, alpha: 0.95 });
+      // 物理重擊：多層高光交叉斬擊 + 定向火花碎石 + 氣浪衝擊環
+      vfxEngine.beams.push({ x1: dst.x - 58, y1: dst.y - 44, x2: dst.x + 58, y2: dst.y + 44, width: 12, color, alpha: 0.95 });
+      vfxEngine.beams.push({ x1: dst.x + 58, y1: dst.y - 44, x2: dst.x - 58, y2: dst.y + 44, width: 12, color, alpha: 0.95 });
+      vfxEngine.beams.push({ x1: dst.x - 48, y1: dst.y - 36, x2: dst.x + 48, y2: dst.y + 36, width: 5,  color: '#fef08a', alpha: 1 });
+      vfxEngine.beams.push({ x1: dst.x + 48, y1: dst.y - 36, x2: dst.x - 48, y2: dst.y + 36, width: 5,  color: '#ffffff', alpha: 1 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 8.5, alpha: 1, color: '#fef08a', lineWidth: 6 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 4,  speed: 5.5, alpha: 1, color, lineWidth: 4 });
+      for (let i = 0; i < 48; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 3.2 + Math.random() * 9.2;
+        vfxEngine.particles.push({
+          x: dst.x, y: dst.y,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          gravity: moveType === 'rock' || moveType === 'ground' ? 0.22 : 0.04,
+          size: 3 + Math.random() * 6,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#fef08a' : color),
+          alpha: 1, decay: 0.026 + Math.random() * 0.012
+        });
+      }
+      return;
     }
 
-    vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 5.5, alpha: 1, color, lineWidth: 4 });
-    vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 4, speed: 3.5, alpha: 0.85, color: '#ffffff', lineWidth: 2 });
+    if (cat === 'phys') {
+      // 其他屬性物理技（龍爪、咬碎、攀瀑、冰柱墜擊、嬉鬧等）：高速劈砍氣浪 + 定向火花
+      vfxEngine.beams.push({ x1: dst.x - 52, y1: dst.y - 30, x2: dst.x + 52, y2: dst.y + 30, width: 14, color, alpha: 0.95 });
+      vfxEngine.beams.push({ x1: dst.x - 42, y1: dst.y - 24, x2: dst.x + 42, y2: dst.y + 24, width: 5,  color: '#ffffff', alpha: 1 });
+      vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 8, speed: 7.2, alpha: 1, color, lineWidth: 5 });
+      for (let i = 0; i < 40; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.8 + Math.random() * 8.2;
+        vfxEngine.particles.push({
+          x: dst.x, y: dst.y,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+          gravity: 0.06,
+          size: 2.8 + Math.random() * 5,
+          color: i % 3 === 0 ? '#ffffff' : color,
+          alpha: 1, decay: 0.028 + Math.random() * 0.012
+        });
+      }
+      return;
+    }
 
-    for (let i = 0; i < 34; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 1.8 + Math.random() * 6.5;
+    // 預設衝擊波與粒子
+    vfxEngine.rings.push({ x: dst.x, y: dst.y, radius: 10, speed: 6, alpha: 1, color, lineWidth: 4.5 });
+    for (let i = 0; i < 28; i++) {
+      const ang = (Math.PI * 2 * i) / 28;
+      const spd = 2 + Math.random() * 6;
       vfxEngine.particles.push({
-        x: dst.x,
-        y: dst.y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        gravity: moveType === 'water' || moveType === 'rock' ? 0.18 : -0.05,
-        size: 2.5 + Math.random() * 4,
-        color: i % 4 === 0 ? '#ffffff' : color,
-        alpha: 1,
-        decay: 0.028 + Math.random() * 0.015
+        x: dst.x, y: dst.y,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        size: 3 + Math.random() * 4, color, alpha: 1, decay: 0.028
       });
     }
   },
 
-  async executeAttack(attacker, defender, move, isPlayer, defenderPlannedMove) {
+  async executeAttack(attacker, defender, move, isPlayer, opponentMove) {
     const b = this.state.battle;
-    if (attacker.currentHp <= 0) return;
+    if (!b || attacker.currentHp <= 0 || defender.currentHp <= 0) return;
 
     if (attacker.flinched) {
       attacker.flinched = false;
-      this.logMsg(`😵 ${isPlayer ? '' : '對手的 '}${attacker.name} 因畏縮而無法動彈！`, 'text-amber-300 font-bold');
+      this.logMsg(`😵 ${attacker.name} 畏縮了，無法使出招式！`, 'text-amber-300');
+      return;
+    }
+
+    if (attacker.status === 'PAR' && Math.random() < 0.25) {
+      this.logMsg(`⚡ ${attacker.name} 身體麻痺，無法動彈！`, 'text-yellow-300');
       return;
     }
 
     attacker.lastMoveName = move.name;
 
-    if (attacker.status === 'PAR' && Math.random() < 0.25) {
-      this.logMsg(`⚡ ${isPlayer ? '' : '對手的 '}${attacker.name} 因身體麻痺而無法動彈！`, 'text-yellow-300');
+    if (move.protect) {
+      attacker.protected = true;
+      this.logMsg(`🛡️ ${attacker.name} 使出了「${move.name}」，進入防禦架勢！`, 'text-cyan-300 font-bold');
+      this.renderBattleUI();
+      await this.sleep(350);
       return;
     }
 
     let moveType = move.type;
-    if (attacker.ability === '妖精皮膚' && moveType === 'normal') moveType = 'fairy';
+    if (attacker.ability === '妖精皮膚' && move.type === 'normal') moveType = 'fairy';
 
-    this.logMsg(`${isPlayer ? '🔹' : '🔸'} ${isPlayer ? '' : '對手的 '}${attacker.name} 使出了【${move.name}】！`, isPlayer ? 'text-cyan-200 font-bold' : 'text-rose-200 font-bold');
-
-    if (move.protect) {
-      attacker.protected = true;
-      this.logMsg(`🛡️ ${attacker.name} 進入了守住姿態！`, 'text-cyan-300 font-bold');
-      this.renderBattleUI();
-      await this.sleep(300);
-      return;
-    }
-
-    if (move.power >= 100) {
-      this.showCutin(`${TYPE_COLORS[moveType].name}屬性奧義`, move.name);
+    this.logMsg(`${isPlayer ? '我方' : '對手的'} ${attacker.name} 使出了【${move.name}】！`, isPlayer ? 'text-cyan-200 font-bold' : 'text-rose-200 font-bold');
+    if (move.power >= 100 || move.priority >= 2) {
+      this.showCutin(isPlayer ? 'PLAYER STRIKE' : 'OPPONENT STRIKE', move.name);
     }
 
     const atkWrap = document.getElementById(isPlayer ? 'player-sprite-wrap' : 'enemy-sprite-wrap');
-    atkWrap.classList.remove('anim-lunge-p', 'anim-lunge-e', 'anim-spec-p', 'anim-spec-e', 'anim-status', 'anim-prio-p', 'anim-prio-e');
-    void atkWrap.offsetWidth;
-    if (move.cat === 'status') {
-      atkWrap.classList.add('anim-status');
-    } else if ((move.priority || 0) >= 1) {
-      atkWrap.classList.add(isPlayer ? 'anim-prio-p' : 'anim-prio-e');
-    } else if (move.cat === 'spec') {
-      atkWrap.classList.add(isPlayer ? 'anim-spec-p' : 'anim-spec-e');
-    } else {
-      atkWrap.classList.add(isPlayer ? 'anim-lunge-p' : 'anim-lunge-e');
+    if (atkWrap) {
+      atkWrap.classList.remove('anim-lunge-p', 'anim-lunge-e', 'anim-spec-p', 'anim-spec-e', 'anim-status', 'anim-prio-p', 'anim-prio-e');
+      void atkWrap.offsetWidth;
     }
 
-    this.spawnVFX(moveType, isPlayer, move.cat);
-    await this.sleep(240);
+    const stageEl = document.getElementById('battle-stage');
+    const camInner = document.getElementById('battle-stage-3d-inner');
+    const vignette = document.getElementById('letsgo-vignette-overlay');
+    const speedlines = document.getElementById('anime-speedlines-overlay');
+
+    // 不使用速度線、黑邊與鏡頭放大，直接呈現俐落招式特效
+    if (stageEl) stageEl.classList.remove('cinema-active');
+    if (vignette) vignette.classList.add('hidden');
+    if (speedlines) speedlines.classList.remove('active');
+
+    if (move.cat === 'spec') {
+      if (atkWrap) {
+        atkWrap.classList.remove('anim-charge');
+        void atkWrap.offsetWidth;
+        atkWrap.classList.add('anim-charge');
+      }
+      await this.sleep(180);
+      if (atkWrap) atkWrap.classList.add(isPlayer ? 'anim-spec-p' : 'anim-spec-e');
+      this.spawnVFX(moveType, isPlayer, move.cat, move.name);
+      await this.sleep(360);
+    } else if (move.cat === 'phys') {
+      if (atkWrap) atkWrap.classList.add(move.priority > 0 ? (isPlayer ? 'anim-prio-p' : 'anim-prio-e') : (isPlayer ? 'anim-lunge-p' : 'anim-lunge-e'));
+      this.spawnVFX(moveType, isPlayer, move.cat, move.name);
+      await this.sleep(280);
+    } else if (move.cat === 'status') {
+      if (atkWrap) atkWrap.classList.add('anim-status');
+      if (moveType === 'fire') this.spawnVFX(moveType, isPlayer, move.cat, move.name);
+      await this.sleep(250);
+    }
 
     if (defender.protected) {
       this.logMsg(`🛡️ 但是被 ${defender.name} 的「守住」完全抵擋了！`, 'text-cyan-300 font-bold');
@@ -4141,8 +5141,23 @@ const app = {
     if (isPhys && attacker.item === 'choiceBand') atkStat *= 1.5;
     if (!isPhys && attacker.item === 'choiceSpecs') atkStat *= 1.5;
     if (!isPhys && b.weather === 'sand' && defTypes.includes('rock')) defStat *= 1.5;
+    if (isPhys && b.weather === 'snow' && defTypes.includes('ice')) defStat *= 1.5;
 
     let power = move.power;
+    // 天氣威力加成規則
+    if (b.weather === 'sun' || b.weather === 'desolateLand') {
+      if (moveType === 'fire') power = Math.floor(power * 1.5);
+      if (moveType === 'water') {
+        if (b.weather === 'desolateLand') {
+          this.logMsg(`蒸發了！在「終結之地」的極端烈日下，水屬性攻擊完全無效！`, 'text-orange-300 font-bold');
+          return;
+        }
+        power = Math.floor(power * 0.5);
+      }
+    } else if (b.weather === 'rain') {
+      if (moveType === 'water') power = Math.floor(power * 1.5);
+      if (moveType === 'fire') power = Math.floor(power * 0.5);
+    }
     if (move.knockOff && defender.item) power *= 1.5;
     if (attacker.ability === '硬爪' && isPhys) power *= 1.3;
     if (attacker.ability === '妖精皮膚' && move.type === 'normal') power *= 1.2;
@@ -4246,6 +5261,16 @@ const app = {
 
     this.renderBattleUI();
     await this.sleep(450);
+
+    // 攻擊動畫結束後，鏡頭平滑恢復全景
+    if (stageEl) stageEl.classList.remove('cinema-active');
+    if (vignette) vignette.classList.add('hidden');
+    if (speedlines) speedlines.classList.remove('active');
+    if (camInner) {
+      camInner.style.transformOrigin = '50% 50%';
+      camInner.style.transform = 'scale(1)';
+      setTimeout(() => camInner.classList.remove('cam-transition'), 350);
+    }
 
     if (move.pivot && attacker.currentHp > 0 && defender.currentHp > 0 && isPlayer) {
       const aliveBench = b.playerTeam.some((m, i) => i !== b.playerIdx && m.currentHp > 0);
